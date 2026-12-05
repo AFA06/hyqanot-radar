@@ -173,3 +173,22 @@ describe('analyst scenario overrides', () => {
     expect(ds).toEqual(generateDataset()); // input not mutated
   });
 });
+
+describe('missing values and CSV export', () => {
+  it('unknown seat capacity makes the share null instead of 0', async () => {
+    const { applyOverrides: apply } = await import('../mock/generator');
+    const d = apply(ds, [{ route_id: 'TAS-ALA', airline_code: 'KC', flights_per_week: 7, min_fare_usd: 146, seats_per_flight: null }]);
+    const unknownSeats = { ...d, weekly: d.weekly.map((r) => (r.route_id === 'TAS-ALA' && r.airline_code === 'KC' ? { ...r, seats_per_week: null } : r)) };
+    const route = buildRoutes(unknownSeats, buildAlerts(unknownSeats, {})).find((r) => r.route_id === 'TAS-ALA')!;
+    expect(route.hy_capacity_share_pct).toBeNull();
+  });
+
+  it('CSV keeps unknown as empty and neutralises formula-like text', async () => {
+    const { toCsv, weeklyCsv } = await import('./csv');
+    expect(toCsv(['a', 'b'], [[null, '=SUM(A1)']])).toBe('a,b\n,\'=SUM(A1)\n');
+    expect(toCsv(['a'], [[-17.7]])).toBe('a\n-17.7\n');
+    const csv = weeklyCsv(ds);
+    expect(csv.split('\n')[0]).toContain('min_advertised_fare_usd');
+    expect(csv.trim().split('\n')).toHaveLength(ds.weekly.length + 1);
+  });
+});

@@ -1,7 +1,7 @@
 import { Bell, LayoutDashboard, MessageSquareText, Moon, RotateCcw, Settings, SlidersHorizontal, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ru } from './i18n/ru';
-import { useApp, useLoad } from './state/app';
+import { PUBLIC_DEMO, useApp, useLoad } from './state/app';
 import { SyntheticBadge, fmt } from './ui/common';
 import { Overview } from './pages/Overview';
 import { RoutePage } from './pages/RoutePage';
@@ -100,7 +100,7 @@ export default function App() {
         <header className="topbar">
           <SyntheticBadge />
           <span className={`badge mode-${mode}`} title={mode === 'connected' ? apiBaseUrl : 'Данные вычисляются в браузере, сеть не используется'}>
-            {mode === 'mock' ? ru.mode.mock : `${ru.mode.connected} · ${apiBaseUrl}`}
+            {mode === 'mock' ? `${ru.mode.mock}${PUBLIC_DEMO ? ' · публичное демо, без бэкенда и LLM' : ''}` : `${ru.mode.connected} · ${apiBaseUrl}`}
           </span>
           {summary.error && mode === 'connected' && <span className="badge sev-high">Бэкенд недоступен</span>}
           <span className="topbar-meta">

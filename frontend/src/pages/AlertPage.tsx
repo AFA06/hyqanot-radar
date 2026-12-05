@@ -4,7 +4,7 @@ import type { Alert, MarketEvent } from '../api/types';
 import { DEFAULT_CONFIG, evaluate } from '../domain/scoring';
 import { ru } from '../i18n/ru';
 import { getBrief, saveBrief, useApp, useLoad, type StoredBrief } from '../state/app';
-import { Card, Loadable, Note, SeverityBadge, StatusBadge, fmt } from '../ui/common';
+import { Card, Loadable, Note, ScenarioProvenance, SeverityBadge, StatusBadge, fmt } from '../ui/common';
 
 export function briefQuestion(a: Alert) {
   return `Сигнал #${a.id}: объясни, что изменилось на ${a.route_id} у ${a.airline_code}, какие цифры это подтверждают, чего не хватает и что проверить аналитику.`;
@@ -37,7 +37,7 @@ export function AlertPage({ alertId }: { alertId: number }) {
       const [route, summary] = await Promise.all([c.getRoute(alert.route_id), c.getSummary()]);
       return { alert, route, summary };
     },
-    [alertId],
+    String(alertId),
   );
   const config = mock?.getConfig() ?? DEFAULT_CONFIG;
 
@@ -98,6 +98,8 @@ function AlertWorkspace({
       saveBrief(mode, alert.id, stored);
       setBrief(stored);
       setBriefState({ loading: false, error: null });
+      // Presentation flow: bring the brief and the decision buttons into view.
+      requestAnimationFrame(() => document.getElementById('brief')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (e) {
       setBriefState({ loading: false, error: (e as Error).message });
     }
@@ -134,6 +136,8 @@ function AlertWorkspace({
           <StatusBadge s={alert.status} />
         </div>
       </div>
+
+      <ScenarioProvenance routeId={alert.route_id} />
 
       <ol className="stepper">
         {STEPS.map((s, i) => (
@@ -263,6 +267,7 @@ function AlertWorkspace({
         </div>
       </Card>
 
+      <div id="brief" />
       <Card
         title={
           <>

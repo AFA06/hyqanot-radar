@@ -93,7 +93,7 @@ p { margin: 0 0 8px; line-height: 1.5; }
 .card-body { padding: 14px 16px; }
 
 /* kpi */
-.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; border-left: 3px solid var(--navy); }
 .kpi-high { border-left-color: var(--high); }
 .kpi-medium { border-left-color: var(--medium); }

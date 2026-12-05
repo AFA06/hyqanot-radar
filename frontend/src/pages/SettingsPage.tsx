@@ -1,6 +1,7 @@
-import { RotateCcw } from 'lucide-react';
+import { Download, RotateCcw } from 'lucide-react';
+import { downloadText, eventsCsv, weeklyCsv } from '../domain/csv';
 import { useState } from 'react';
-import { useApp, useLoad } from '../state/app';
+import { PUBLIC_DEMO, useApp, useLoad } from '../state/app';
 import { Card, Note, fmt } from '../ui/common';
 
 export function SettingsPage() {
@@ -32,12 +33,18 @@ export function SettingsPage() {
               </span>
             </label>
             <label className="radio">
-              <input type="radio" checked={mode === 'connected'} onChange={() => setMode('connected')} />
+              <input type="radio" checked={mode === 'connected'} disabled={PUBLIC_DEMO} onChange={() => setMode('connected')} />
               <span>
                 <strong>Бэкенд FastAPI</strong> — {apiBaseUrl} (VITE_API_BASE_URL). При ошибке бэкенда приложение показывает ошибку и не подставляет
                 синтетические данные.
               </span>
             </label>
+            {PUBLIC_DEMO && (
+              <Note>
+                Публичная демо-версия (GitHub Pages): работает только локальная симуляция на синтетических данных, без бэкенда и без LLM.
+                Интегрированная версия с бэкендом запускается локально.
+              </Note>
+            )}
             <dl>
               <dt>data_mode</dt>
               <dd>{summary.data?.data_mode ?? (summary.error ? 'ошибка' : '…')}</dd>
@@ -97,6 +104,25 @@ export function SettingsPage() {
             </>
           )}
         </div>
+      </Card>
+
+      <Card title="Датасет для бенчмарка (синтетический)">
+        <p className="muted">
+          Исходный синтетический набор (seed фиксирован, без применённых сценариев): 12 недель расписания и минимальных объявленных тарифов
+          по 8 маршрутам и 5 событий. Используется для ручного анализа (вариант A) в протоколе frontend/docs/BENCHMARK.md. Пустая ячейка = неизвестно.
+        </p>
+        {mock ? (
+          <div className="row">
+            <button className="btn" onClick={() => downloadText('hyqanot-radar-weekly-synthetic.csv', weeklyCsv(mock.baseDataset()))}>
+              <Download size={14} /> Расписание и тарифы (CSV)
+            </button>
+            <button className="btn" onClick={() => downloadText('hyqanot-radar-events-synthetic.csv', eventsCsv(mock.baseDataset()))}>
+              <Download size={14} /> События (CSV)
+            </button>
+          </div>
+        ) : (
+          <Note>Доступно в режиме локальной симуляции. Файлы также лежат в репозитории: frontend/benchmark/.</Note>
+        )}
       </Card>
 
       <Card title="Безопасность и данные">

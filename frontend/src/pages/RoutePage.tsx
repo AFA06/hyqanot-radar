@@ -2,7 +2,7 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import type { HistoryPoint } from '../api/types';
 import { ru } from '../i18n/ru';
 import { useApp, useLoad } from '../state/app';
-import { Card, Empty, Loadable, Note, SeverityBadge, StatusBadge, fmt } from '../ui/common';
+import { Card, Empty, Loadable, Note, ScenarioProvenance, SeverityBadge, StatusBadge, fmt } from '../ui/common';
 
 // Fixed colour per airline; HY is always navy. Red/green are reserved for analytical states.
 const AIRLINE_COLOR: Record<string, string> = {
@@ -55,7 +55,7 @@ function Chart({ data, airlines, unit }: { data: ReturnType<typeof pivot>; airli
 
 export function RoutePage({ routeId }: { routeId: string }) {
   const { navigate } = useApp();
-  const data = useLoad((c) => c.getRoute(routeId), [routeId]);
+  const data = useLoad((c) => c.getRoute(routeId), routeId);
   return (
     <Loadable state={data}>
       {(r) => {
@@ -77,6 +77,8 @@ export function RoutePage({ routeId }: { routeId: string }) {
                 <p className="muted">Сравнение с конкурентами по последней неделе данных{latestWeek ? ` (неделя с ${fmt.date(latestWeek)})` : ''}.</p>
               </div>
             </div>
+
+            <ScenarioProvenance routeId={r.route_id} />
 
             {r.alerts.length > 0 && (
               <Card title="Сигналы по маршруту">

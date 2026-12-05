@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "mock:export": "EXPORT_MOCK=1 vitest run src/mock/export.test.ts"
+    "mock:export": "EXPORT_MOCK=1 vitest run src/mock/export.test.ts",
+    "lint": "oxlint -c .oxlintrc.json --deny-warnings src",
+    "build:pages": "VITE_PUBLIC_DEMO=1 vite build --outDir dist-pages",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",
@@ -21,6 +24,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
