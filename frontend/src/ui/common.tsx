@@ -112,3 +112,22 @@ export function Loadable<T>({ state, children }: { state: { loading: boolean; er
   if (state.data === null) return <Loading />;
   return <>{children(state.data)}</>;
 }
+
+/**
+ * Provenance label: in local mode, shows which route/airline values of the latest week were
+ * entered by the analyst in the scenario editor (i.e. NOT synthetic observations).
+ */
+export function ScenarioProvenance({ routeId }: { routeId?: string }) {
+  const { mock, navigate } = useApp();
+  const overrides = (mock?.getOverrides() ?? []).filter((o) => !routeId || o.route_id === routeId);
+  if (!overrides.length) return null;
+  return (
+    <Note tone="warn">
+      Применён сценарий аналитика — последняя неделя изменена вручную (не наблюдение):{' '}
+      {overrides.map((o) => `${o.route_id} ${o.airline_code}: ${o.flights_per_week} рейс./нед.${o.min_fare_usd == null ? '' : `, $${o.min_fare_usd}`}`).join('; ')}.{' '}
+      <button className="linklike" onClick={() => navigate('/settings')}>
+        Сбросить демо
+      </button>
+    </Note>
+  );
+}

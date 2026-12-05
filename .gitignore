@@ -283,3 +283,6 @@ pgdata/
 .DS_Store
 Thumbs.db
 *.iml
+
+# Frontend public demo build
+frontend/dist-pages/

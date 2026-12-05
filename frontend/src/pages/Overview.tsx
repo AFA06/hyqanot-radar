@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { useApp, useLoad } from '../state/app';
-import { Card, Empty, Kpi, Loadable, Note, SeverityBadge, StatusBadge, fmt } from '../ui/common';
+import { Card, Empty, Kpi, Loadable, Note, ScenarioProvenance, SeverityBadge, StatusBadge, fmt } from '../ui/common';
 
 export function Overview() {
   const { navigate } = useApp();
@@ -28,12 +28,15 @@ export function Overview() {
               </div>
             </div>
 
+            <ScenarioProvenance />
+
             <div className="kpis">
               <Kpi label="Маршрутов под мониторингом" value={summary.routes_monitored} />
               <Kpi label="Конкурентов отслеживается" value={summary.competitors_tracked} />
               <Kpi label="Открытые: высокий" value={summary.open_alerts.high ?? 0} tone="high" />
               <Kpi label="Открытые: средний" value={summary.open_alerts.medium ?? 0} tone="medium" />
               <Kpi label="Открытые: возможность" value={summary.open_alerts.opportunity ?? 0} tone="opportunity" />
+              {(summary.open_alerts.low ?? 0) > 0 && <Kpi label="Открытые: низкий" value={summary.open_alerts.low ?? 0} />}
             </div>
 
             <div className="grid-2-1">

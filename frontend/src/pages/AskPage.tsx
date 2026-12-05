@@ -13,7 +13,7 @@ const SUGGESTIONS = [
 export function AskPage() {
   const { client, mode } = useApp();
   const [q, setQ] = useState('');
-  const [history, setHistory] = useState<{ q: string; r: AskResponse }[]>([]);
+  const [history, setHistory] = useState<{ id: number; question: string; r: AskResponse }[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,7 +25,7 @@ export function AskPage() {
     setError(null);
     try {
       const r = await client.ask({ question: text });
-      setHistory((h) => [{ q: text, r }, ...h]);
+      setHistory((h) => [{ id: (h[0]?.id ?? 0) + 1, question: text, r }, ...h]);
       setQ('');
     } catch (e) {
       setError((e as Error).message);
@@ -67,10 +67,10 @@ export function AskPage() {
         {mode === 'mock' && <Note>Режим локальной симуляции: отвечает офлайн-шаблон (не LLM). LLM доступен только через бэкенд.</Note>}
         {error && <Note tone="warn">{error}</Note>}
       </Card>
-      {history.map(({ q, r }, i) => (
+      {history.map(({ id, question, r }) => (
         <Card
-          key={history.length - i}
-          title={q}
+          key={id}
+          title={question}
           actions={<span className={`badge ${r.mode === 'llm' ? 'mode-llm' : 'mode-fallback'}`}>{r.mode === 'llm' ? 'Ответ LLM' : 'Офлайн-шаблон (не LLM)'}</span>}
         >
           <pre className="brief-text">{r.answer}</pre>

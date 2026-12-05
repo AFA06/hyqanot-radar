@@ -1,14 +1,18 @@
 // App-wide state: the active API client (explicit mode), a data version counter used to
 // re-fetch after mutations, and a tiny hash router.
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DEFAULT_API_BASE_URL, HttpApiClient, type ApiClient, type DataMode } from '../api/client';
 import { MockApiClient } from '../mock/mockClient';
 
 const MODE_KEY = 'hyqanot-radar:mode';
 const BRIEFS_KEY = 'hyqanot-radar:briefs:v1';
 
+/** Public static demo (GitHub Pages): local simulation only, no backend. */
+export const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === '1';
+
 function initialMode(): DataMode {
+  if (PUBLIC_DEMO) return 'mock';
   const saved = localStorage.getItem(MODE_KEY);
   if (saved === 'mock' || saved === 'connected') return saved;
   return import.meta.env.VITE_DATA_MODE === 'api' ? 'connected' : 'mock';
@@ -53,6 +57,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.location.hash = path.startsWith('/') ? path : `/${path}`;
   }, []);
   const setMode = useCallback((m: DataMode) => {
+    if (PUBLIC_DEMO) return;
     localStorage.setItem(MODE_KEY, m);
     setModeState(m);
     setVersion((v) => v + 1);
@@ -63,18 +68,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setVersion((v) => v + 1);
   }, [mock]);
 
-  const value: AppState = {
-    client,
-    mock,
-    mode,
-    apiBaseUrl: DEFAULT_API_BASE_URL,
-    setMode,
-    version,
-    bump,
-    route,
-    navigate,
-    resetDemo,
-  };
+  const value = useMemo<AppState>(
+    () => ({ client, mock, mode, apiBaseUrl: DEFAULT_API_BASE_URL, setMode, version, bump, route, navigate, resetDemo }),
+    [client, mock, mode, setMode, version, bump, route, navigate, resetDemo],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -84,27 +81,41 @@ export function useApp(): AppState {
   return v;
 }
 
-/** Generic loader with explicit loading / error / data states. Re-runs when `version` changes. */
-export function useLoad<T>(fn: (c: ApiClient) => Promise<T>, deps: unknown[] = []) {
+/**
+ * Generic loader with explicit loading / error / data states.
+ * Re-fetches when the client, the data version or `key` changes.
+ * State is only set from async callbacks; "loading" is derived by comparing request keys.
+ */
+export function useLoad<T>(fn: (c: ApiClient) => Promise<T>, key: string = '') {
   const { client, version } = useApp();
-  const [state, setState] = useState<{ loading: boolean; error: string | null; data: T | null }>({
-    loading: true,
+  const fnRef = useRef(fn);
+  // "Latest callback" pattern: layout effects run before the fetch effect below.
+  useLayoutEffect(() => {
+    fnRef.current = fn;
+  });
+  const requestKey = `${client.mode}|${version}|${key}`;
+  const [state, setState] = useState<{ key: string | null; error: string | null; data: T | null }>({
+    key: null,
     error: null,
     data: null,
   });
   useEffect(() => {
     let alive = true;
-    setState((s) => ({ ...s, loading: true, error: null }));
-    fn(client).then(
-      (data) => alive && setState({ loading: false, error: null, data }),
-      (e: Error) => alive && setState({ loading: false, error: e.message, data: null }),
+    fnRef.current(client).then(
+      (data) => alive && setState({ key: requestKey, error: null, data }),
+      (e: Error) => alive && setState({ key: requestKey, error: e.message, data: null }),
     );
     return () => {
       alive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [client, version, ...deps]);
-  return state;
+  }, [client, requestKey]);
+  // Keep showing previous data of the SAME page key while re-fetching after a mutation.
+  const samePage = state.key !== null && state.key.split('|')[2] === key && state.key.split('|')[0] === client.mode;
+  return {
+    loading: state.key !== requestKey,
+    error: state.key === requestKey ? state.error : null,
+    data: samePage ? state.data : null,
+  };
 }
 
 // ---- cached commercial briefs (display cache, keyed by mode + alert id) ----------

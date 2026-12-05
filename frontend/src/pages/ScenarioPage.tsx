@@ -1,5 +1,5 @@
 import { Play, RotateCcw } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import type { RouteDetail, Summary } from '../api/types';
 import type { Dataset, WeeklyRow } from '../domain/dataset';
 import { evaluatePair } from '../domain/detection';
@@ -86,13 +86,16 @@ function parseInputs(i: Inputs): { errors: string[]; flights: number; fare: numb
 }
 
 export function ScenarioPage() {
-  const { client, mock } = useApp();
+  const { client, mock, version } = useApp();
   const routes = useLoad((c) => c.getRoutes());
   const [routeId, setRouteId] = useState('TAS-MOW');
+  // Kept here so the confirmation survives the editor remount after data changes.
+  const [applied, setApplied] = useState<string | null>(null);
+  const [selectedComp, setSelectedComp] = useState<string | null>(null);
   const detail = useLoad(async (c) => {
     const [r, s] = await Promise.all([c.getRoute(routeId), c.getSummary()]);
     return datasetFromRoute(r, s);
-  }, [routeId]);
+  }, routeId);
 
   return (
     <div className="stack">
@@ -105,7 +108,15 @@ export function ScenarioPage() {
         </div>
         <Loadable state={routes}>
           {(rs) => (
-            <select value={routeId} onChange={(e) => setRouteId(e.target.value)} aria-label="Маршрут">
+            <select
+              value={routeId}
+              onChange={(e) => {
+                setApplied(null);
+                setSelectedComp(null);
+                setRouteId(e.target.value);
+              }}
+              aria-label="Маршрут"
+            >
               {rs.map((r) => (
                 <option key={r.route_id} value={r.route_id}>
                   {r.route_id} · {r.city_name}
@@ -116,44 +127,66 @@ export function ScenarioPage() {
         </Loadable>
       </div>
       <Loadable state={detail}>
-        {(ds) => <ScenarioEditor key={routeId + client.mode} ds={ds} routeId={routeId} canApply={!!mock} />}
+        {(ds) => (
+          <ScenarioEditor
+            key={`${routeId}|${client.mode}|${version}`}
+            ds={ds}
+            routeId={routeId}
+            canApply={!!mock}
+            applied={applied}
+            setApplied={setApplied}
+            selectedComp={selectedComp}
+            setSelectedComp={setSelectedComp}
+          />
+        )}
       </Loadable>
     </div>
   );
 }
 
-function ScenarioEditor({ ds, routeId, canApply }: { ds: Dataset; routeId: string; canApply: boolean }) {
+function ScenarioEditor({
+  ds,
+  routeId,
+  canApply,
+  applied,
+  setApplied,
+  selectedComp,
+  setSelectedComp,
+}: {
+  ds: Dataset;
+  routeId: string;
+  canApply: boolean;
+  applied: string | null;
+  setApplied: (v: string | null) => void;
+  selectedComp: string | null;
+  setSelectedComp: (v: string) => void;
+}) {
   const { mock, bump, navigate, client } = useApp();
   const competitors = ds.airlines.filter((a) => a.code !== 'HY').map((a) => a.code);
-  const [comp, setComp] = useState(competitors[0] ?? '');
-  const [inputs, setInputs] = useState<Inputs>(() => defaults(ds, competitors[0] ?? ''));
+  const comp = selectedComp && competitors.includes(selectedComp) ? selectedComp : (competitors[0] ?? '');
+  const [inputs, setInputs] = useState<Inputs>(() => defaults(ds, comp));
   const [config, setConfig] = useState<ScoringConfig>(() => mock?.getConfig() ?? { ...DEFAULT_CONFIG });
-  const [applied, setApplied] = useState<string | null>(null);
   const [applyError, setApplyError] = useState<string | null>(null);
-
-  useEffect(() => setInputs(defaults(ds, comp)), [comp, ds]);
 
   const parsed = parseInputs(inputs);
   const configErrors = validateConfig(config);
   const errors = [...parsed.errors, ...configErrors];
 
-  const overrides: ScenarioOverride[] = useMemo(() => {
-    if (parsed.errors.length) return [];
-    const hyRow = latestOf(ds, 'HY');
-    const hyPerFlight = hyRow && hyRow.seats_per_week != null && hyRow.flights_per_week > 0 ? hyRow.seats_per_week / hyRow.flights_per_week : null;
-    return [
-      { route_id: routeId, airline_code: comp, flights_per_week: parsed.flights, min_fare_usd: parsed.fare, seats_per_flight: parsed.seats },
-      { route_id: routeId, airline_code: 'HY', flights_per_week: parsed.hy, min_fare_usd: hyRow?.min_fare_usd ?? null, seats_per_flight: hyPerFlight },
-    ];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inputs, comp, ds, routeId]);
+  const hyRow = latestOf(ds, 'HY');
+  const hyPerFlight =
+    hyRow && hyRow.seats_per_week != null && hyRow.flights_per_week > 0 ? hyRow.seats_per_week / hyRow.flights_per_week : null;
+  const overrides: ScenarioOverride[] = parsed.errors.length
+    ? []
+    : [
+        { route_id: routeId, airline_code: comp, flights_per_week: parsed.flights, min_fare_usd: parsed.fare, seats_per_flight: parsed.seats },
+        // HY is only overridden when the analyst actually changed its frequency (keeps provenance accurate).
+        ...(parsed.hy !== (hyRow?.flights_per_week ?? 0)
+          ? [{ route_id: routeId, airline_code: 'HY', flights_per_week: parsed.hy, min_fare_usd: hyRow?.min_fare_usd ?? null, seats_per_flight: hyPerFlight }]
+          : []),
+      ];
 
-  const current = useMemo(() => (comp ? evaluatePair(ds, routeId, comp, config) : null), [ds, routeId, comp, config]);
-  const result = useMemo(
-    () => (errors.length || !comp ? null : evaluatePair(applyOverrides(ds, overrides), routeId, comp, config)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [overrides, config, errors.length],
-  );
+  const current = comp ? evaluatePair(ds, routeId, comp, config) : null;
+  const result = errors.length || !comp ? null : evaluatePair(applyOverrides(ds, overrides), routeId, comp, config);
 
   async function apply() {
     if (!mock || !result) return;
@@ -166,11 +199,11 @@ function ScenarioEditor({ ds, routeId, canApply }: { ds: Dataset; routeId: strin
     setApplied(alert ? `/alert/${alert.id}` : '');
   }
 
-  const set = (k: keyof Inputs) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const set = (k: keyof Inputs) => (e: ChangeEvent<HTMLInputElement>) => {
     setApplied(null);
     setInputs({ ...inputs, [k]: e.target.value });
   };
-  const setCfg = (k: keyof ScoringConfig) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const setCfg = (k: keyof ScoringConfig) => (e: ChangeEvent<HTMLInputElement>) => {
     setApplied(null);
     setConfig({ ...config, [k]: e.target.value === '' ? NaN : Number(e.target.value) });
   };
@@ -187,7 +220,14 @@ function ScenarioEditor({ ds, routeId, canApply }: { ds: Dataset; routeId: strin
         <div className="form">
           <label>
             Конкурент
-            <select value={comp} onChange={(e) => setComp(e.target.value)}>
+            <select
+              value={comp}
+              onChange={(e) => {
+                setApplied(null);
+                setSelectedComp(e.target.value);
+                setInputs(defaults(ds, e.target.value));
+              }}
+            >
               {competitors.map((c) => (
                 <option key={c} value={c}>
                   {c} · {ds.airlines.find((a) => a.code === c)?.name}

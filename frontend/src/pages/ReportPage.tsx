@@ -1,11 +1,12 @@
 import { ArrowLeft, Printer } from 'lucide-react';
 import { ru } from '../i18n/ru';
+import { alertSignature } from './AlertPage';
 import { getBrief, useApp, useLoad } from '../state/app';
 import { Loadable, fmt } from '../ui/common';
 
 /** One-page printable commercial brief. Use the browser's "Save as PDF". */
 export function ReportPage({ alertId }: { alertId: number }) {
-  const { mode } = useApp();
+  const { mode, mock } = useApp();
   const data = useLoad(
     async (c) => {
       const alerts = await c.getAlerts();
@@ -14,13 +15,16 @@ export function ReportPage({ alertId }: { alertId: number }) {
       const [route, summary] = await Promise.all([c.getRoute(alert.route_id), c.getSummary()]);
       return { alert, route, summary };
     },
-    [alertId],
+    String(alertId),
   );
   return (
     <div className="report-wrap">
       <Loadable state={data}>
         {({ alert: a, route, summary }) => {
-          const brief = getBrief(mode, a.id);
+          const stored = getBrief(mode, a.id);
+          // Only print a brief generated for the CURRENT alert data.
+          const brief = stored && stored.signature === alertSignature(a) ? stored : null;
+          const scenario = (mock?.getOverrides() ?? []).filter((o) => o.route_id === a.route_id);
           const m = a.metrics;
           const events = route.events.filter((e) => e.airline_code === a.airline_code);
           return (
@@ -41,6 +45,12 @@ export function ReportPage({ alertId }: { alertId: number }) {
                 <div className="report-meta">
                   Сигнал #{a.id} · {ru.severity[a.severity]} · индикатор приоритета {a.threat_score}/100 · данные на {fmt.dateTime(summary.last_updated)} ·{' '}
                   <strong>ДАННЫЕ СИНТЕТИЧЕСКИЕ ({summary.data_mode})</strong>
+                  {scenario.length > 0 && (
+                    <div>
+                      <strong>Последняя неделя изменена вручную в сценарии аналитика:</strong>{' '}
+                      {scenario.map((o) => `${o.airline_code} ${o.flights_per_week} рейс./нед.`).join('; ')}
+                    </div>
+                  )}
                 </div>
               </header>
               <section>
@@ -73,6 +83,12 @@ export function ReportPage({ alertId }: { alertId: number }) {
                 <h2>Рекомендация к проверке</h2>
                 <p>{a.recommendation}</p>
               </section>
+              {stored && !brief && (
+                <section>
+                  <h2>Коммерческий бриф</h2>
+                  <p>Бриф устарел (данные сигнала изменились) — сформируйте его заново на странице сигнала.</p>
+                </section>
+              )}
               {brief && (
                 <section>
                   <h2>Коммерческий бриф · {brief.mode === 'llm' ? 'ответ LLM' : 'офлайн-шаблон (не LLM)'}</h2>

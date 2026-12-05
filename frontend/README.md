@@ -11,13 +11,18 @@ npm install
 npm run dev          # http://localhost:5173
 npm test             # unit tests (scoring, detection, persistence, reset, advisor)
 npm run build        # type-check + production build into dist/
+npm run lint         # oxlint (typescript-eslint does not support TypeScript 7 yet)
+npm run check        # typecheck + lint + tests + build
+npm run build:pages  # public static demo (local simulation only) into dist-pages/
 ```
 
 By default the app runs in **local simulation mode** and needs no backend and no internet.
 To use the FastAPI backend, start it on `http://localhost:8000`, then choose "Бэкенд FastAPI" under
 "Данные и настройки". You can also set `VITE_DATA_MODE=api` in `.env.local` (see `.env.example`).
 
-## Demo script (≈ 2 minutes)
+## Demo
+
+A 60-second presenter script is in [`docs/DEMO.md`](docs/DEMO.md). Longer walkthrough:
 
 1. **Обзор рынка:** 8 routes, TAS-MOW is at the top with a **high** alert. Point at the "Демо-данные — синтетические" badge.
 2. **Click the TAS-MOW alert** (click 1). The page walks through event → detected change → priority → AI → decision.
@@ -26,8 +31,8 @@ To use the FastAPI backend, start it on `http://localhost:8000`, then choose "Б
 3. **"Сформировать коммерческий бриф"** (click 2): facts, hypotheses, missing data, next steps. The badge shows
    "Офлайн-шаблон (не LLM)" or "Ответ LLM".
 4. Type a note and click **"Принять к проработке"** (click 3). Reload the page; the decision is still there.
-5. **Сценарий события:** change Aeroflot's flights (for example 18 → 24 or 18 → 15) and watch the score and severity
-   recalculate. Click "Применить событие к демо-данным" and the overview and alerts update.
+5. **Сценарий события:** change Aeroflot's flights (18 → 24 gives 92/high; 18 → 15 gives 46/medium price drop) and watch
+   the score and severity recalculate. Click "Применить событие к демо-данным" and the overview and alerts update.
 6. Supporting examples: TAS-DXB (Centrum Air new entrant, **medium**, no division by zero) and TAS-IST
    (Turkish Airlines cut, **opportunity**).
 7. **"Сбросить демо"** restores the original dataset.
@@ -42,7 +47,8 @@ src/state/      app state, explicit mode switch, hash router
 src/pages/      Overview, Route, Alert (main workflow), Alerts journal, Scenario, Ask AI, Settings, Report
 src/i18n/ru.ts  UI strings (add uz.ts / en.ts with the same shape)
 mock/*.json     example responses for the backend developer (npm run mock:export)
-docs/           CONTRACT_NOTES.md (integration handoff), BENCHMARK.md (impact measurement)
+benchmark/*.csv synthetic dataset for the manual-vs-assisted benchmark
+docs/           CONTRACT_NOTES.md (backend handoff), BENCHMARK.md (protocol), DEMO.md (60 s script)
 ```
 
 ## Explicit limitations

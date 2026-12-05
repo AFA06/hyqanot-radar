@@ -1,0 +1,230 @@
+route_id,airline_code,airline_name,week_start,flights_per_week,aircraft_type,seats_per_week_assumed,min_advertised_fare_usd,source
+TAS-ALA,HY,Uzbekistan Airways,2026-09-14,7,A320neo,1302,149,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-09-21,7,A320neo,1302,151,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-09-28,7,A320neo,1302,148,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-10-05,7,A320neo,1302,152,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-10-12,7,A320neo,1302,152,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-10-19,7,A320neo,1302,153,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-10-26,7,A320neo,1302,147,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-11-02,7,A320neo,1302,148,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-11-09,7,A320neo,1302,151,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-11-16,7,A320neo,1302,150,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-11-23,7,A320neo,1302,151,synthetic
+TAS-ALA,HY,Uzbekistan Airways,2026-11-30,7,A320neo,1302,147,synthetic
+TAS-ALA,KC,Air Astana,2026-09-14,7,A320neo,1302,146,synthetic
+TAS-ALA,KC,Air Astana,2026-09-21,7,A320neo,1302,145,synthetic
+TAS-ALA,KC,Air Astana,2026-09-28,7,A320neo,1302,148,synthetic
+TAS-ALA,KC,Air Astana,2026-10-05,7,A320neo,1302,148,synthetic
+TAS-ALA,KC,Air Astana,2026-10-12,7,A320neo,1302,145,synthetic
+TAS-ALA,KC,Air Astana,2026-10-19,7,A320neo,1302,147,synthetic
+TAS-ALA,KC,Air Astana,2026-10-26,7,A320neo,1302,147,synthetic
+TAS-ALA,KC,Air Astana,2026-11-02,7,A320neo,1302,147,synthetic
+TAS-ALA,KC,Air Astana,2026-11-09,7,A320neo,1302,145,synthetic
+TAS-ALA,KC,Air Astana,2026-11-16,7,A320neo,1302,145,synthetic
+TAS-ALA,KC,Air Astana,2026-11-23,7,A320neo,1302,148,synthetic
+TAS-ALA,KC,Air Astana,2026-11-30,7,A320neo,1302,147,synthetic
+TAS-DEL,C6,Centrum Air,2026-09-14,2,A320,360,220,synthetic
+TAS-DEL,C6,Centrum Air,2026-09-21,2,A320,360,223,synthetic
+TAS-DEL,C6,Centrum Air,2026-09-28,2,A320,360,222,synthetic
+TAS-DEL,C6,Centrum Air,2026-10-05,2,A320,360,224,synthetic
+TAS-DEL,C6,Centrum Air,2026-10-12,2,A320,360,217,synthetic
+TAS-DEL,C6,Centrum Air,2026-10-19,2,A320,360,221,synthetic
+TAS-DEL,C6,Centrum Air,2026-10-26,2,A320,360,224,synthetic
+TAS-DEL,C6,Centrum Air,2026-11-02,2,A320,360,225,synthetic
+TAS-DEL,C6,Centrum Air,2026-11-09,2,A320,360,223,synthetic
+TAS-DEL,C6,Centrum Air,2026-11-16,2,A320,360,218,synthetic
+TAS-DEL,C6,Centrum Air,2026-11-23,2,A320,360,221,synthetic
+TAS-DEL,C6,Centrum Air,2026-11-30,2,A320,360,223,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-09-14,4,A320neo,744,240,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-09-21,4,A320neo,744,237,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-09-28,4,A320neo,744,237,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-10-05,4,A320neo,744,237,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-10-12,4,A320neo,744,243,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-10-19,4,A320neo,744,236,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-10-26,4,A320neo,744,243,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-11-02,4,A320neo,744,245,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-11-09,4,A320neo,744,236,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-11-16,4,A320neo,744,237,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-11-23,4,A320neo,744,242,synthetic
+TAS-DEL,HY,Uzbekistan Airways,2026-11-30,4,A320neo,744,236,synthetic
+TAS-DXB,C6,Centrum Air,2026-11-30,4,A320,720,199,synthetic
+TAS-DXB,FZ,flydubai,2026-09-14,14,B737 MAX 8,2436,237,synthetic
+TAS-DXB,FZ,flydubai,2026-09-21,14,B737 MAX 8,2436,232,synthetic
+TAS-DXB,FZ,flydubai,2026-09-28,14,B737 MAX 8,2436,237,synthetic
+TAS-DXB,FZ,flydubai,2026-10-05,14,B737 MAX 8,2436,236,synthetic
+TAS-DXB,FZ,flydubai,2026-10-12,14,B737 MAX 8,2436,240,synthetic
+TAS-DXB,FZ,flydubai,2026-10-19,14,B737 MAX 8,2436,240,synthetic
+TAS-DXB,FZ,flydubai,2026-10-26,14,B737 MAX 8,2436,237,synthetic
+TAS-DXB,FZ,flydubai,2026-11-02,14,B737 MAX 8,2436,233,synthetic
+TAS-DXB,FZ,flydubai,2026-11-09,14,B737 MAX 8,2436,237,synthetic
+TAS-DXB,FZ,flydubai,2026-11-16,14,B737 MAX 8,2436,240,synthetic
+TAS-DXB,FZ,flydubai,2026-11-23,14,B737 MAX 8,2436,238,synthetic
+TAS-DXB,FZ,flydubai,2026-11-30,14,B737 MAX 8,2436,237,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-09-14,7,A320neo,1302,256,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-09-21,7,A320neo,1302,265,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-09-28,7,A320neo,1302,265,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-10-05,7,A320neo,1302,257,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-10-12,7,A320neo,1302,262,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-10-19,7,A320neo,1302,263,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-10-26,7,A320neo,1302,259,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-11-02,7,A320neo,1302,264,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-11-09,7,A320neo,1302,264,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-11-16,7,A320neo,1302,262,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-11-23,7,A320neo,1302,258,synthetic
+TAS-DXB,HY,Uzbekistan Airways,2026-11-30,7,A320neo,1302,261,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-09-14,2,A321,440,439,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-09-21,2,A321,440,438,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-09-28,2,A321,440,431,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-10-05,2,A321,440,429,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-10-12,2,A321,440,439,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-10-19,2,A321,440,427,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-10-26,2,A321,440,435,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-11-02,2,A321,440,431,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-11-09,2,A321,440,438,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-11-16,2,A321,440,430,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-11-23,2,A321,440,428,synthetic
+TAS-ICN,HH,Qanot Sharq,2026-11-30,2,A321,440,428,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-09-14,7,B787-8,1722,483,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-09-21,7,B787-8,1722,475,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-09-28,7,B787-8,1722,484,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-10-05,7,B787-8,1722,484,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-10-12,7,B787-8,1722,487,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-10-19,7,B787-8,1722,478,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-10-26,7,B787-8,1722,479,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-11-02,7,B787-8,1722,478,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-11-09,7,B787-8,1722,477,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-11-16,7,B787-8,1722,475,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-11-23,7,B787-8,1722,485,synthetic
+TAS-ICN,HY,Uzbekistan Airways,2026-11-30,7,B787-8,1722,476,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-09-14,14,A321neo,2744,289,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-09-21,14,A321neo,2744,286,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-09-28,14,A321neo,2744,287,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-10-05,14,A321neo,2744,294,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-10-12,14,A321neo,2744,293,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-10-19,14,A321neo,2744,292,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-10-26,14,A321neo,2744,295,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-11-02,14,A321neo,2744,287,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-11-09,14,A321neo,2744,292,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-11-16,14,A321neo,2744,288,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-11-23,14,A321neo,2744,289,synthetic
+TAS-IST,HY,Uzbekistan Airways,2026-11-30,14,A321neo,2744,294,synthetic
+TAS-IST,TK,Turkish Airlines,2026-09-14,14,A321neo,2744,284,synthetic
+TAS-IST,TK,Turkish Airlines,2026-09-21,14,A321neo,2744,283,synthetic
+TAS-IST,TK,Turkish Airlines,2026-09-28,14,A321neo,2744,280,synthetic
+TAS-IST,TK,Turkish Airlines,2026-10-05,14,A321neo,2744,278,synthetic
+TAS-IST,TK,Turkish Airlines,2026-10-12,14,A321neo,2744,274,synthetic
+TAS-IST,TK,Turkish Airlines,2026-10-19,14,A321neo,2744,278,synthetic
+TAS-IST,TK,Turkish Airlines,2026-10-26,14,A321neo,2744,285,synthetic
+TAS-IST,TK,Turkish Airlines,2026-11-02,14,A321neo,2744,281,synthetic
+TAS-IST,TK,Turkish Airlines,2026-11-09,14,A321neo,2744,275,synthetic
+TAS-IST,TK,Turkish Airlines,2026-11-16,14,A321neo,2744,281,synthetic
+TAS-IST,TK,Turkish Airlines,2026-11-23,14,A321neo,2744,276,synthetic
+TAS-IST,TK,Turkish Airlines,2026-11-30,10,A321neo,1960,280,synthetic
+TAS-JED,HH,Qanot Sharq,2026-09-14,2,A321,440,505,synthetic
+TAS-JED,HH,Qanot Sharq,2026-09-21,2,A321,440,505,synthetic
+TAS-JED,HH,Qanot Sharq,2026-09-28,2,A321,440,506,synthetic
+TAS-JED,HH,Qanot Sharq,2026-10-05,2,A321,440,487,synthetic
+TAS-JED,HH,Qanot Sharq,2026-10-12,2,A321,440,505,synthetic
+TAS-JED,HH,Qanot Sharq,2026-10-19,2,A321,440,499,synthetic
+TAS-JED,HH,Qanot Sharq,2026-10-26,2,A321,440,491,synthetic
+TAS-JED,HH,Qanot Sharq,2026-11-02,2,A321,440,488,synthetic
+TAS-JED,HH,Qanot Sharq,2026-11-09,2,A321,440,505,synthetic
+TAS-JED,HH,Qanot Sharq,2026-11-16,2,A321,440,491,synthetic
+TAS-JED,HH,Qanot Sharq,2026-11-23,2,A321,440,501,synthetic
+TAS-JED,HH,Qanot Sharq,2026-11-30,2,A321,440,491,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-09-14,5,B787-8,1230,525,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-09-21,5,B787-8,1230,527,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-09-28,5,B787-8,1230,524,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-10-05,5,B787-8,1230,522,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-10-12,5,B787-8,1230,521,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-10-19,5,B787-8,1230,518,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-10-26,5,B787-8,1230,527,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-11-02,5,B787-8,1230,529,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-11-09,5,B787-8,1230,529,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-11-16,5,B787-8,1230,519,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-11-23,5,B787-8,1230,518,synthetic
+TAS-JED,HY,Uzbekistan Airways,2026-11-30,5,B787-8,1230,526,synthetic
+TAS-LED,C6,Centrum Air,2026-09-14,3,A320,540,205,synthetic
+TAS-LED,C6,Centrum Air,2026-09-21,3,A320,540,202,synthetic
+TAS-LED,C6,Centrum Air,2026-09-28,3,A320,540,201,synthetic
+TAS-LED,C6,Centrum Air,2026-10-05,3,A320,540,202,synthetic
+TAS-LED,C6,Centrum Air,2026-10-12,3,A320,540,201,synthetic
+TAS-LED,C6,Centrum Air,2026-10-19,3,A320,540,202,synthetic
+TAS-LED,C6,Centrum Air,2026-10-26,3,A320,540,202,synthetic
+TAS-LED,C6,Centrum Air,2026-11-02,3,A320,540,209,synthetic
+TAS-LED,C6,Centrum Air,2026-11-09,3,A320,540,204,synthetic
+TAS-LED,C6,Centrum Air,2026-11-16,3,A320,540,203,synthetic
+TAS-LED,C6,Centrum Air,2026-11-23,3,A320,540,207,synthetic
+TAS-LED,C6,Centrum Air,2026-11-30,3,A320,540,206,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-09-14,7,A320neo,1302,228,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-09-21,7,A320neo,1302,230,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-09-28,7,A320neo,1302,231,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-10-05,7,A320neo,1302,230,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-10-12,7,A320neo,1302,233,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-10-19,7,A320neo,1302,236,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-10-26,7,A320neo,1302,231,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-11-02,7,A320neo,1302,235,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-11-09,7,A320neo,1302,228,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-11-16,7,A320neo,1302,228,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-11-23,7,A320neo,1302,235,synthetic
+TAS-LED,HY,Uzbekistan Airways,2026-11-30,7,A320neo,1302,228,synthetic
+TAS-LED,SU,Aeroflot,2026-09-14,4,A320,720,229,synthetic
+TAS-LED,SU,Aeroflot,2026-09-21,4,A320,720,229,synthetic
+TAS-LED,SU,Aeroflot,2026-09-28,4,A320,720,230,synthetic
+TAS-LED,SU,Aeroflot,2026-10-05,4,A320,720,227,synthetic
+TAS-LED,SU,Aeroflot,2026-10-12,4,A320,720,230,synthetic
+TAS-LED,SU,Aeroflot,2026-10-19,4,A320,720,226,synthetic
+TAS-LED,SU,Aeroflot,2026-10-26,4,A320,720,223,synthetic
+TAS-LED,SU,Aeroflot,2026-11-02,4,A320,720,224,synthetic
+TAS-LED,SU,Aeroflot,2026-11-09,4,A320,720,226,synthetic
+TAS-LED,SU,Aeroflot,2026-11-16,4,A320,720,229,synthetic
+TAS-LED,SU,Aeroflot,2026-11-23,4,A320,720,223,synthetic
+TAS-LED,SU,Aeroflot,2026-11-30,4,A320,720,222,synthetic
+TAS-MOW,C6,Centrum Air,2026-09-14,7,A320,1260,198,synthetic
+TAS-MOW,C6,Centrum Air,2026-09-21,7,A320,1260,198,synthetic
+TAS-MOW,C6,Centrum Air,2026-09-28,7,A320,1260,194,synthetic
+TAS-MOW,C6,Centrum Air,2026-10-05,7,A320,1260,197,synthetic
+TAS-MOW,C6,Centrum Air,2026-10-12,7,A320,1260,194,synthetic
+TAS-MOW,C6,Centrum Air,2026-10-19,7,A320,1260,194,synthetic
+TAS-MOW,C6,Centrum Air,2026-10-26,7,A320,1260,195,synthetic
+TAS-MOW,C6,Centrum Air,2026-11-02,7,A320,1260,191,synthetic
+TAS-MOW,C6,Centrum Air,2026-11-09,7,A320,1260,193,synthetic
+TAS-MOW,C6,Centrum Air,2026-11-16,7,A320,1260,194,synthetic
+TAS-MOW,C6,Centrum Air,2026-11-23,7,A320,1260,193,synthetic
+TAS-MOW,C6,Centrum Air,2026-11-30,7,A320,1260,194,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-09-14,7,A321,1540,187,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-09-21,7,A321,1540,187,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-09-28,7,A321,1540,191,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-10-05,7,A321,1540,187,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-10-12,7,A321,1540,188,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-10-19,7,A321,1540,186,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-10-26,7,A321,1540,185,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-11-02,7,A321,1540,187,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-11-09,7,A321,1540,190,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-11-16,7,A321,1540,185,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-11-23,7,A321,1540,187,synthetic
+TAS-MOW,HH,Qanot Sharq,2026-11-30,7,A321,1540,190,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-09-14,21,A320neo,3906,212,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-09-21,21,A320neo,3906,206,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-09-28,21,A320neo,3906,212,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-10-05,21,A320neo,3906,208,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-10-12,21,A320neo,3906,208,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-10-19,21,A320neo,3906,210,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-10-26,21,A320neo,3906,210,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-11-02,21,A320neo,3906,211,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-11-09,21,A320neo,3906,206,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-11-16,21,A320neo,3906,213,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-11-23,21,A320neo,3906,212,synthetic
+TAS-MOW,HY,Uzbekistan Airways,2026-11-30,21,A320neo,3906,214,synthetic
+TAS-MOW,SU,Aeroflot,2026-09-14,14,A321,3080,208,synthetic
+TAS-MOW,SU,Aeroflot,2026-09-21,14,A321,3080,211,synthetic
+TAS-MOW,SU,Aeroflot,2026-09-28,14,A321,3080,209,synthetic
+TAS-MOW,SU,Aeroflot,2026-10-05,14,A321,3080,210,synthetic
+TAS-MOW,SU,Aeroflot,2026-10-12,14,A321,3080,210,synthetic
+TAS-MOW,SU,Aeroflot,2026-10-19,14,A321,3080,212,synthetic
+TAS-MOW,SU,Aeroflot,2026-10-26,14,A321,3080,211,synthetic
+TAS-MOW,SU,Aeroflot,2026-11-02,14,A321,3080,207,synthetic
+TAS-MOW,SU,Aeroflot,2026-11-09,14,A321,3080,209,synthetic
+TAS-MOW,SU,Aeroflot,2026-11-16,14,A321,3080,206,synthetic
+TAS-MOW,SU,Aeroflot,2026-11-23,14,A321,3080,212,synthetic
+TAS-MOW,SU,Aeroflot,2026-11-30,18,A321,3960,171,synthetic
