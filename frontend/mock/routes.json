@@ -1,0 +1,90 @@
+[
+  {
+    "route_id": "TAS-MOW",
+    "city_name": "Moscow",
+    "hy_flights_per_week": 21,
+    "competitor_flights_per_week": 32,
+    "hy_capacity_share_pct": 36.6,
+    "hy_min_fare_usd": 214,
+    "lowest_competitor_fare_usd": 171,
+    "max_threat_score": 72,
+    "status": "high"
+  },
+  {
+    "route_id": "TAS-DXB",
+    "city_name": "Dubai",
+    "hy_flights_per_week": 7,
+    "competitor_flights_per_week": 18,
+    "hy_capacity_share_pct": 29.2,
+    "hy_min_fare_usd": 261,
+    "lowest_competitor_fare_usd": 199,
+    "max_threat_score": 61,
+    "status": "medium"
+  },
+  {
+    "route_id": "TAS-IST",
+    "city_name": "Istanbul",
+    "hy_flights_per_week": 14,
+    "competitor_flights_per_week": 10,
+    "hy_capacity_share_pct": 58.3,
+    "hy_min_fare_usd": 294,
+    "lowest_competitor_fare_usd": 280,
+    "max_threat_score": 10,
+    "status": "opportunity"
+  },
+  {
+    "route_id": "TAS-LED",
+    "city_name": "Saint Petersburg",
+    "hy_flights_per_week": 7,
+    "competitor_flights_per_week": 7,
+    "hy_capacity_share_pct": 50.8,
+    "hy_min_fare_usd": 228,
+    "lowest_competitor_fare_usd": 206,
+    "max_threat_score": null,
+    "status": "normal"
+  },
+  {
+    "route_id": "TAS-ALA",
+    "city_name": "Almaty",
+    "hy_flights_per_week": 7,
+    "competitor_flights_per_week": 7,
+    "hy_capacity_share_pct": 50,
+    "hy_min_fare_usd": 147,
+    "lowest_competitor_fare_usd": 147,
+    "max_threat_score": null,
+    "status": "normal"
+  },
+  {
+    "route_id": "TAS-ICN",
+    "city_name": "Seoul",
+    "hy_flights_per_week": 7,
+    "competitor_flights_per_week": 2,
+    "hy_capacity_share_pct": 79.6,
+    "hy_min_fare_usd": 476,
+    "lowest_competitor_fare_usd": 428,
+    "max_threat_score": null,
+    "status": "normal"
+  },
+  {
+    "route_id": "TAS-DEL",
+    "city_name": "Delhi",
+    "hy_flights_per_week": 4,
+    "competitor_flights_per_week": 2,
+    "hy_capacity_share_pct": 67.4,
+    "hy_min_fare_usd": 236,
+    "lowest_competitor_fare_usd": 223,
+    "max_threat_score": null,
+    "status": "normal"
+  },
+  {
+    "route_id": "TAS-JED",
+    "city_name": "Jeddah",
+    "hy_flights_per_week": 5,
+    "competitor_flights_per_week": 2,
+    "hy_capacity_share_pct": 73.7,
+    "hy_min_fare_usd": 526,
+    "lowest_competitor_fare_usd": 491,
+    "max_threat_score": null,
+    "status": "normal"
+  }
+]
