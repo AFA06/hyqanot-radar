@@ -1,0 +1,11 @@
+{
+  "data_mode": "synthetic",
+  "last_updated": "2026-12-05T08:00:00",
+  "routes_monitored": 8,
+  "competitors_tracked": 6,
+  "open_alerts": {
+    "high": 1,
+    "medium": 1,
+    "opportunity": 1
+  }
+}
