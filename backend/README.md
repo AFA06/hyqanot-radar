@@ -86,6 +86,67 @@ python generate_data.py
 You can also call `POST /api/demo/reset`. Either way the database is rebuilt and all decisions and
 scenario edits are wiped.
 
+## CSV import (command line)
+
+Builds a **new** database from your own weekly observations and runs the same detection on it.
+Run from `backend/`:
+
+```bash
+python import_csv.py ../frontend/benchmark/weekly_synthetic.csv \
+    --events ../frontend/benchmark/events_synthetic.csv \
+    --db data/imported.db --classification unverified_external
+```
+
+Options: `--events FILE` (optional), `--db PATH` (required, must not exist yet),
+`--classification synthetic|analyst_supplied|unverified_external` (default `unverified_external`),
+`--as-of YYYY-MM-DD` (reference date; default = latest `week_start` + 6 days).
+
+**Format.** The same columns as `frontend/benchmark/`:
+- weekly: `route_id,airline_code,airline_name,week_start,flights_per_week,aircraft_type,seats_per_week_assumed,min_advertised_fare_usd,source`
+- events: `id,date,airline_code,route_id,type,title,summary,source_name,source_url`
+
+**Validation.** All errors are listed with their row numbers; on any error the command exits with
+code 1 and writes nothing.
+- All columns above present. `route_id` is `XXX-YYY` (uppercase IATA codes), `airline_code` is 2
+  uppercase letters/digits, `week_start` is an ISO date.
+- `flights_per_week` is a required integer >= 0. `seats_per_week_assumed` and `min_advertised_fare_usd`
+  may be blank (stored as NULL = unknown); otherwise a number >= 0.
+- No duplicate `(route_id, airline_code, week_start)`; the same airline code keeps the same name.
+- At least 5 distinct weeks (4 baseline weeks + the latest week). HY appears on every route.
+- Events: valid date, `type` one of `new_route`, `frequency_change`, `promo`, `news`; the airline (and the
+  route, if given) must occur in the weekly file. Blank `id` gets a new one.
+- The command refuses `data/avia_radar.db` (the demo database) and any `--db` that already exists
+  (exit code 2). It builds a temporary file and moves it into place only after detection succeeds.
+
+**What is stored.** Each row's `source` (blank → `csv_import`) goes to `weekly_flights.source` and
+`prices.source`. City names are unknown, so `city_name` is the destination code. The `meta` table
+records `data_mode` (the classification), `imported_at`/`last_updated` (real time), file names,
+SHA-256 of each file, row counts, `as_of` and the observation week range. `/api/summary` reports
+`data_mode` and `last_updated` from `meta`, and the 14-day event window ends at `as_of`. The demo
+database has no `meta` rows, so it still reports `synthetic` and the fixed demo clock.
+
+**Missing rows vs zero.** A row with `flights_per_week = 0` is an observed zero. A missing
+`(route, airline, week)` row is not created. Be aware that the existing detection (unchanged) still
+counts a missing week as 0 flights and 0 seats, and leaves it out of fare averages. That is how a
+new entrant is detected (C6 on TAS-DXB has only its latest row), but it also means a gap in your
+observations for a carrier's latest or baseline week looks like a capacity change. Fill gaps or
+expect alerts on them.
+
+**Classification.** `synthetic` = generated data; `analyst_supplied` = compiled by an analyst;
+`unverified_external` (default) = taken from an outside source and not checked. There is no
+"verified" label: imported data is not verified airline data.
+
+**Limits.** There is no upload UI. To serve an imported database, start a second API on another port:
+
+```bash
+AVIA_DB_PATH=data/imported.db uvicorn main:app --port 8001
+```
+
+The frontend shows the `data_mode` value from `/api/summary` (Settings page, report header). Its other
+texts were written for the demo and still say the data is synthetic (e.g. the report header reads
+"ДАННЫЕ СИНТЕТИЧЕСКИЕ (unverified_external)"); the frontend was not changed. `POST /api/demo/reset` on that server
+would replace the imported data with the synthetic demo, so do not call it there.
+
 ## Tests
 
 ```bash
