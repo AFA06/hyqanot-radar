@@ -6,12 +6,12 @@ import type { AlertStatus, AlertType, EventType, Severity } from '../api/types';
 export const ru = {
   product: 'HYQANOT RADAR',
   tagline: 'Советник по реакции на действия конкурентов',
-  syntheticBadge: 'Демо-данные — синтетические',
+  syntheticBadge: 'Синтетические данные',
   nav: {
     overview: 'Обзор рынка',
     alerts: 'Сигналы и решения',
-    scenario: 'Сценарий события',
-    ask: 'Спросить AI',
+    scenario: 'Сценарий «что если»',
+    ask: 'AI-аналитик',
     settings: 'Данные и настройки',
   },
   mode: {
