@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.core.config import get_settings, now_iso
 from app.core.db import session
-from app.services import advisor, views
+from app.services import advisor, live_fares, views
 from app.services.lifecycle import NotFound, apply_scenario, build_database
 
 router = APIRouter(prefix="/api")
@@ -85,6 +85,36 @@ class AskRequest(BaseModel):
 def post_ask(body: AskRequest) -> dict:
     with _db() as conn:
         return advisor.ask(conn, body.question, get_settings())
+
+
+# ---------------------------------------------------------------- real fares (side by side)
+
+MONTH = r"^\d{4}-(0[1-9]|1[0-2])$"
+
+
+def _live_for(route_ids: list[str], month: str | None) -> list[dict]:
+    with _db() as conn:
+        names = {r["code"]: r["name"] for r in conn.execute("SELECT code, name FROM airlines")}
+    try:
+        return [live_fares.route_fares(rid, names, month) for rid in route_ids]
+    except live_fares.UpstreamError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@router.get("/live-fares")
+def get_live_fares(month: str | None = Query(None, pattern=MONTH)) -> list[dict]:
+    """Real lowest fares per airline from Aviasales for every route. Not used by detection."""
+    with _db() as conn:
+        route_ids = [r["id"] for r in conn.execute("SELECT id FROM routes ORDER BY sort_order")]
+    return _live_for(route_ids, month)
+
+
+@router.get("/live-fares/{route_id}")
+def get_live_fares_route(route_id: str, month: str | None = Query(None, pattern=MONTH)) -> dict:
+    with _db() as conn:
+        if not conn.execute("SELECT 1 FROM routes WHERE id = ?", (route_id,)).fetchone():
+            raise HTTPException(404, f"Unknown route {route_id}")
+    return _live_for([route_id], month)[0]
 
 
 # ---------------------------------------------------------------- demo helpers (P5, P6)

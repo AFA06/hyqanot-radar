@@ -22,6 +22,10 @@ def db_path(tmp_path, monkeypatch):
     # Tests never call the real LLM; LLM behaviour is tested with a stub.
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
+    monkeypatch.delenv("TRAVELPAYOUTS_TOKEN", raising=False)
+    from app.services import live_fares
+
+    live_fares.clear_cache()
     return path
 
 
