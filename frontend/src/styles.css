@@ -249,7 +249,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-si
 .card-head h2 svg { color: var(--muted); }
 .card-actions { display: flex; gap: var(--s2); align-items: center; font-size: var(--fs-sm); }
 .card-body { padding: var(--s4); }
-.card.flush .card-body { padding: 0; }
+.card.flush > .card-body { padding: 0; }
 .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s2); }
 .section-title h2 { font-size: 14px; }
 .section-title .muted { font-size: var(--fs-sm); }
