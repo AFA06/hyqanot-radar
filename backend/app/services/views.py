@@ -8,6 +8,7 @@ import json
 import sqlite3
 
 from app.core.config import DEMO_NOW
+from app.core.db import read_meta
 from app.core.numbers import clean
 from app.services.dataset import Dataset, load
 from app.services.generator import OWN_CARRIER
@@ -78,9 +79,10 @@ def summary(conn: sqlite3.Connection) -> dict:
     for row in conn.execute("SELECT severity, COUNT(*) AS n FROM alerts WHERE status = 'new' GROUP BY severity"):
         open_alerts[row["severity"]] = row["n"]
     competitors = {k[1] for k in ds.rows if k[1] != OWN_CARRIER}
+    meta = read_meta(conn)  # empty for the synthetic demo database
     return {
-        "data_mode": "synthetic",
-        "last_updated": DEMO_NOW.isoformat(),
+        "data_mode": meta.get("data_mode", "synthetic"),
+        "last_updated": meta.get("last_updated", DEMO_NOW.isoformat()),
         "routes_monitored": len(ds.routes),
         "competitors_tracked": len(competitors),
         "open_alerts": open_alerts,

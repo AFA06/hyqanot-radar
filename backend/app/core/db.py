@@ -115,3 +115,8 @@ def session(db_path: Path) -> Iterator[sqlite3.Connection]:
 
 def create_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+
+
+def read_meta(conn: sqlite3.Connection) -> dict[str, str]:
+    """Key/value metadata. Empty for the synthetic demo database (it writes no meta rows)."""
+    return {r[0]: r[1] for r in conn.execute("SELECT key, value FROM meta")}
