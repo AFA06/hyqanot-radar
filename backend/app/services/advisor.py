@@ -323,7 +323,9 @@ def llm_answer(question: str, facts: Facts, settings: Settings) -> str | None:
             messages=[{"role": "user", "content": f"FACTS:\n{facts_json}\n\nQUESTION:\n{question}"}],
         )
     except anthropic.APIError as exc:  # timeouts, connection errors and HTTP errors all derive from this
-        log.warning("LLM call failed, using fallback: %s", type(exc).__name__)
+        body = getattr(exc, "body", None)
+        detail = body.get("error", {}).get("message") if isinstance(body, dict) else None
+        log.warning("LLM call failed, using fallback: %s %s", type(exc).__name__, detail or exc)
         return None
     if response.stop_reason != "end_turn":
         log.warning("LLM stopped with %s, using fallback", response.stop_reason)
