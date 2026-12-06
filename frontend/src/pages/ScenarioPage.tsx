@@ -7,7 +7,7 @@ import { DEFAULT_CONFIG, validateConfig, type ScoringConfig } from '../domain/sc
 import { ru } from '../i18n/ru';
 import { applyOverrides, type ScenarioOverride } from '../mock/generator';
 import { useApp, useLoad } from '../state/app';
-import { Card, Loadable, Note, SeverityBadge, fmt } from '../ui/common';
+import { Card, Loadable, Note, SeverityBadge, fmt, ScoreDial } from '../ui/common';
 
 /** Builds a mode-independent dataset for one route from the contract's /api/routes/{id} response. */
 export function datasetFromRoute(r: RouteDetail, summary: Summary): Dataset {
@@ -395,25 +395,29 @@ function ScenarioEditor({
 function ResultBox({ title, ev, highlight }: { title: string; ev: ReturnType<typeof evaluatePair> | null; highlight?: boolean }) {
   return (
     <div className={`result ${highlight ? 'result-hl' : ''}`}>
-      <div className="muted small">{title}</div>
-      {ev && ev.type ? (
-        <>
-          <div className={`score-big score-${ev.severity}`}>
-            {ev.threat_score}
-            <span>/100</span>
-          </div>
-          <div>
-            <SeverityBadge s={ev.severity!} /> {ru.alertType[ev.type]}
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="score-big score-none">—</div>
-          <div>
-            <SeverityBadge s="normal" /> правила не сработали
-          </div>
-        </>
-      )}
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className="muted small">{title}</span>
+        <span className="provenance">
+          <i className={highlight ? 'scn' : 'obs'} />
+          {highlight ? 'гипотеза аналитика' : 'наблюдение (синтетика)'}
+        </span>
+      </div>
+      <div className="row" style={{ gap: 14 }}>
+        <ScoreDial score={ev && ev.type ? ev.threat_score : null} severity={ev && ev.type ? ev.severity! : 'normal'} size={60} />
+        <div>
+          {ev && ev.type ? (
+            <>
+              <SeverityBadge s={ev.severity!} />
+              <div style={{ marginTop: 6, fontWeight: 550 }}>{ru.alertType[ev.type]}</div>
+            </>
+          ) : (
+            <>
+              <SeverityBadge s="normal" />
+              <div className="muted small" style={{ marginTop: 6 }}>правила не сработали</div>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

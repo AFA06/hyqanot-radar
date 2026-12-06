@@ -65,13 +65,13 @@ export function SignalsWorkspace({ selectedId }: { selectedId: number | null }) 
                   </div>
                   <div className="filters">
                     <select value={route} onChange={(e) => setRoute(e.target.value)} aria-label="Маршрут">
-                      <option value="">Все маршруты</option>
+                      <option value="">Маршрут</option>
                       {routes.map((r) => (
                         <option key={r}>{r}</option>
                       ))}
                     </select>
                     <select value={severity} onChange={(e) => setSeverity(e.target.value as Severity | '')} aria-label="Приоритет">
-                      <option value="">Все приоритеты</option>
+                      <option value="">Приоритет</option>
                       {(['high', 'medium', 'low', 'opportunity'] as Severity[]).map((s) => (
                         <option key={s} value={s}>
                           {ru.severity[s]}
