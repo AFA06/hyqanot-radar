@@ -679,3 +679,52 @@ dd { margin: 0; }
 .geo-legend .k-high { background: var(--high); } .geo-legend .k-medium { background: var(--medium); } .geo-legend .k-opportunity { background: var(--opp); }
 .geo-src { font-size: var(--fs-xs); color: var(--faint); line-height: 1.45; }
 @media (max-width: 1400px) { .ov-top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+
+/* Tablets: the ≤1400px overview rule above must not keep two columns below 1100px */
+@media (max-width: 1100px) { .ov-top, .ov-bottom { grid-template-columns: 1fr; } }
+
+/* Back link: same look whether it is a link (direct open) or a history button (in-app navigation) */
+button.back-link { all: unset; box-sizing: border-box; cursor: pointer; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--muted); }
+.back-link:hover { color: var(--text); text-decoration: none; }
+.back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ── Phone layout (≤ 640px): bottom tab bar, single column, tables scroll inside their card ── */
+@media (max-width: 640px) {
+  .shell .sidebar, .shell:not(.collapsed) .sidebar, .shell.collapsed .sidebar {
+    inset: auto 0 0 0; width: 100%; height: calc(60px + env(safe-area-inset-bottom));
+    flex-direction: row; padding: 0 4px env(safe-area-inset-bottom); border-right: 0; border-top: 1px solid var(--border); z-index: 30;
+  }
+  .shell .sidebar .brand, .shell .sidebar .sidebar-foot, .shell .nav-label, .shell.collapsed .nav-label { display: none; }
+  .shell .sidebar nav { display: flex; width: 100%; }
+  .shell .nav-group { display: contents; }
+  .shell .nav-item, .shell.collapsed .nav-item {
+    flex: 1 1 0; min-width: 0; height: 60px; padding: 0 2px; border-radius: 0;
+    flex-direction: column; justify-content: center; gap: 3px;
+  }
+  .shell .nav-text, .shell.collapsed .nav-text {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 10px; line-height: 1.15; white-space: normal; text-align: center;
+  }
+  .shell .nav-count, .shell.collapsed .nav-count { position: absolute; top: 6px; left: calc(50% + 6px); right: auto; min-width: 16px; height: 16px; font-size: 10px; padding: 0 4px; }
+  .shell .nav-item[data-tip]::after { display: none; }
+  .shell .main, .shell.collapsed .main { margin-left: 0; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .shell-toggle, .topbar-sep { display: none; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .topbar-status { gap: 8px; }
+  .content { padding: 16px 12px 28px; }
+
+  .card, .ov-top > *, .ov-bottom > *, .workspace > *, .grid-2 > *, .grid-2-1 > *, .grid-1-2 > *, .ai-layout > *, .settings > * { min-width: 0; }
+  .card-body .row { flex-wrap: wrap; }
+  .ov-top, .ov-bottom { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .geo-panel { grid-template-columns: 1fr; }
+  .table.compact { display: block; overflow-x: auto; }
+  .detail-head { flex-wrap: wrap; }
+  .detail-head > .row { width: 100%; }
+  .detail-head > .row .btn { flex: 1; justify-content: center; }
+  .stepper { overflow-x: auto; }
+  .stepper li { min-width: 76px; }
+  .signal { grid-template-columns: 44px minmax(0, 1fr); }
+  .signal > :last-child:not(:first-child) { grid-column: 2; justify-self: start; }
+}
