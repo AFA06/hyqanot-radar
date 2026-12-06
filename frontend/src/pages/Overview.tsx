@@ -2,7 +2,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { useApp, useLoad } from '../state/app';
 import { Card, Empty, Loadable, ScenarioProvenance, ScoreDial, SeverityBadge, SignalFacts, fmt } from '../ui/common';
-import { Legend, TrendChart } from '../ui/charts';
+import { RouteMap } from '../ui/routeMap';
 
 export function Overview() {
   const { navigate } = useApp();
@@ -22,7 +22,6 @@ export function Overview() {
         const city = Object.fromEntries(routes.map((r) => [r.route_id, r.city_name]));
         const names: Record<string, string> = Object.fromEntries((topRoute?.airlines ?? []).map((a) => [a.code, a.name]));
         const cheaper = routes.filter((r) => r.hy_min_fare_usd != null && r.lowest_competitor_fare_usd != null && r.lowest_competitor_fare_usd < r.hy_min_fare_usd).length;
-        const latestWeek = topRoute?.history.length ? topRoute.history[topRoute.history.length - 1].week_start : null;
         const oa = summary.open_alerts;
         const linked = (e: { route_id: string | null; airline_code: string }) => open.some((a) => a.route_id === e.route_id && a.airline_code === e.airline_code);
 
@@ -80,8 +79,7 @@ export function Overview() {
               </div>
             </div>
 
-            <div className="grid-2-1">
-              <div className="stack-sm">
+            <div className="ov-top">
               <Card
                 className="flush"
                 title="Требуют решения"
@@ -128,6 +126,25 @@ export function Overview() {
                   </div>
                 )}
               </Card>
+              <Card
+                className="map-card"
+                title="Сеть маршрутов из Ташкента"
+                actions={top ? <a href={`#/route/${top.route_id}`}>Открыть {top.route_id}</a> : undefined}
+              >
+                <RouteMap routes={routes} focusRoute={top?.route_id} onOpen={(id) => navigate(`/route/${id}`)} />
+                {top && (
+                  <div className="map-spot">
+                    <span className="map-spot-label">В фокусе</span>
+                    <span className="iata">{top.route_id}</span>
+                    <span>{city[top.route_id]}</span>
+                    <span className="muted">{`${names[top.airline_code] ?? top.airline_code} · ${ru.alertType[top.type].toLowerCase()}`}</span>
+                    <SignalFacts a={top} />
+                  </div>
+                )}
+              </Card>
+            </div>
+
+            <div className="ov-bottom">
               <Card className="flush" title="Маршруты по приоритету" actions={<span className="muted">рейсов в неделю, последняя неделя</span>}>
                 <div className="table-wrap">
                   <table className="table">
@@ -186,28 +203,7 @@ export function Overview() {
                   ** Минимальные объявленные тарифы в одну сторону; багаж и возврат не сопоставлены. Приоритет — настраиваемая формула очерёдности проверки, не вероятность.
                 </div>
               </Card>
-              </div>
-
-              <div className="stack-sm">
-                {topRoute && top && (
-                  <Card
-                    title={
-                      <>
-                        Динамика рынка · <span className="iata">{top.route_id}</span>
-                      </>
-                    }
-                    actions={<a href={`#/route/${top.route_id}`}>Маршрут</a>}
-                  >
-                    <TrendChart history={topRoute.history} field="flights_per_week" airlines={topRoute.airlines.map((a) => a.code)} names={names} height={170} emphasize={top.airline_code} />
-                    <div style={{ marginTop: 8 }}>
-                      <Legend airlines={topRoute.airlines.map((a) => a.code)} names={names} />
-                    </div>
-                    <div className="muted small" style={{ marginTop: 8 }}>
-                      Рейсов в неделю за 12 недель. Затенена последняя неделя{latestWeek ? ` (с ${fmt.date(latestWeek)})` : ''} — её детектор сравнивает со средним за 4 предыдущие.
-                    </div>
-                  </Card>
-                )}
-                <Card title="События рынка">
+              <Card title="События рынка">
                   {events.length === 0 ? (
                     <Empty>Событий нет.</Empty>
                   ) : (
@@ -227,7 +223,6 @@ export function Overview() {
                   )}
                   <div className="muted small">Источник событий: {[...new Set(events.map((e) => e.source_name))].join(', ') || '—'}. Синим отмечены события, связанные с открытым сигналом.</div>
                 </Card>
-              </div>
             </div>
 
 
