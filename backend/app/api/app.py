@@ -25,7 +25,7 @@ async def lifespan(_: FastAPI):
     ensure_database(settings.db_path)
     logging.getLogger("avia_radar").info(
         "DB %s · advisor %s", settings.db_path,
-        f"LLM ({settings.llm_model})" if settings.llm_enabled else "fallback (no API key)",
+        f"LLM ({settings.llm_provider}: {settings.llm_model})" if settings.llm_enabled else "fallback (no API key)",
     )
     yield
 
@@ -41,7 +41,8 @@ def create_app() -> FastAPI:
     @app.get("/health")
     def health() -> dict:
         s = get_settings()
-        return {"ok": True, "advisor_mode": "llm" if s.llm_enabled else "fallback", "model": s.llm_model,
+        return {"ok": True, "advisor_mode": "llm" if s.llm_enabled else "fallback",
+                "provider": s.llm_provider, "model": s.llm_model,
                 "live_fares": "enabled" if live_fares.enabled() else "disabled (no TRAVELPAYOUTS_TOKEN)"}
 
     return app

@@ -42,6 +42,17 @@ To use Claude, create `backend/.env` from `.env.example` and set:
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
+**Or Groq** (OpenAI-compatible, used for the Ideathon demo):
+
+```
+AVIA_LLM_PROVIDER=groq
+GROQ_API_KEY=gsk_...
+AVIA_LLM_MODEL=openai/gpt-oss-20b
+```
+
+The free Groq tier allows 8,000 tokens per minute (one brief uses about 1,350). On HTTP 429 the
+advisor waits once if Groq asks for 3 s or less, otherwise it returns the template answer.
+
 `.env` is gitignored; never commit it. The default model is `claude-opus-5-5` at low effort. Set
 `AVIA_LLM_MODEL=claude-haiku-5-5` for faster answers. `AVIA_LLM_ENABLED=0` forces fallback mode
 even when a key is present. `/health` shows which mode is active.
