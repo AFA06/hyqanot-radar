@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { AlertTriangle, Database, Loader2, ServerCrash } from 'lucide-react';
-import type { AlertStatus, Severity } from '../api/types';
+import type { Alert, AlertStatus, Severity } from '../api/types';
 import { ru } from '../i18n/ru';
 import { useApp } from '../state/app';
 
@@ -67,10 +67,20 @@ export function Kpi({ label, value, hint, tone }: { label: string; value: ReactN
 
 export function Loading() {
   return (
-    <div className="state">
-      <Loader2 className="spin" size={18} /> Загрузка…
+    <div className="skeleton-page" aria-busy="true" aria-live="polite">
+      <span className="sr-only">Загрузка…</span>
+      <div className="skeleton" style={{ height: 28, width: 260 }} />
+      <div className="skeleton" style={{ height: 76 }} />
+      <div className="grid-2-1">
+        <div className="skeleton" style={{ height: 280 }} />
+        <div className="skeleton" style={{ height: 280 }} />
+      </div>
     </div>
   );
+}
+
+export function Spinner({ size = 14 }: { size?: number }) {
+  return <Loader2 className="spin" size={size} aria-hidden="true" />;
 }
 
 export function ErrorState({ message }: { message: string }) {
@@ -129,5 +139,81 @@ export function ScenarioProvenance({ routeId }: { routeId?: string }) {
         Сбросить демо
       </button>
     </Note>
+  );
+}
+
+/** Fixed chart colour per airline (CSS tokens, so both themes stay consistent). HY is always navy. */
+export const AIRLINE_COLOR: Record<string, string> = {
+  HY: 'var(--c-hy)',
+  SU: 'var(--c-1)',
+  C6: 'var(--c-2)',
+  HH: 'var(--c-3)',
+  TK: 'var(--c-4)',
+  FZ: 'var(--c-5)',
+  KC: 'var(--c-6)',
+};
+export const airlineColor = (code: string) => AIRLINE_COLOR[code] ?? 'var(--c-4)';
+
+/**
+ * Priority score as an arc gauge (0–100). The arc length is the score itself; the colour is the
+ * severity returned by the source, not re-derived here.
+ */
+export function ScoreDial({ score, severity, size = 44 }: { score: number | null; severity: Severity | 'normal'; size?: number }) {
+  const stroke = size >= 64 ? 5 : 3.5;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const sweep = 0.75; // 270° arc
+  const v = score == null ? 0 : Math.max(0, Math.min(100, score)) / 100;
+  const sev = severity === 'normal' ? 'low' : severity;
+  return (
+    <span className={`dial dial-${sev}`} style={{ width: size, height: size }} role="img" aria-label={score == null ? 'Нет сигнала' : `Индикатор приоритета ${score} из 100`}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ transform: 'rotate(135deg)' }}>
+        <circle className="track" cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} strokeDasharray={`${c * sweep} ${c}`} strokeLinecap="round" />
+        {score != null && score > 0 && (
+          <circle className={`arc-${sev}`} cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} strokeDasharray={`${c * sweep * v} ${c}`} strokeLinecap="round" />
+        )}
+      </svg>
+      <span className="dial-value" style={{ fontSize: size >= 64 ? size * 0.34 : size * 0.36 }}>{score ?? '—'}</span>
+    </span>
+  );
+}
+
+/** Signed change with the direction coloured by its meaning for HY (not by sign). */
+export function Delta({ value, unit = '%', badWhen }: { value: number | null | undefined; unit?: string; badWhen: 'up' | 'down' | 'none' }) {
+  if (value == null) return null;
+  const dir = value > 0 ? 'up' : value < 0 ? 'down' : 'flat';
+  const cls = badWhen === 'none' || dir === 'flat' ? 'neutral' : dir === badWhen ? `${dir}-bad` : `${dir}-good`;
+  const n = Math.abs(value).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
+  return <span className={`delta ${cls}`}>{`${value > 0 ? '+' : value < 0 ? '−' : ''}${n}${unit === 'pp' ? ' п.п.' : unit}`}</span>;
+}
+
+/** Compact before → after facts for one signal, from its metrics only. */
+export function SignalFacts({ a }: { a: Alert }) {
+  const m = a.metrics;
+  const shareDelta =
+    m.hy_capacity_share_before_pct != null && m.hy_capacity_share_after_pct != null
+      ? Math.round((m.hy_capacity_share_after_pct - m.hy_capacity_share_before_pct) * 10) / 10
+      : null;
+  return (
+    <div className="facts">
+      {m.flights_after != null && (
+        <span className="fact" title="Рейсов в неделю: среднее за 4 недели → последняя неделя">
+          <b>{fmt.num(m.flights_before, 1)} → {fmt.num(m.flights_after, 1)}</b> рейс./нед.
+          {m.flights_before === 0 ? <span className="delta neutral">новый</span> : <Delta value={m.flights_change_pct} badWhen={a.type === 'capacity_cut' ? 'none' : 'up'} />}
+        </span>
+      )}
+      {m.fare_after_usd != null && (
+        <span className="fact" title={ru.labels.minFareHint}>
+          тариф <b>{m.fare_before_usd != null ? `${fmt.usd(m.fare_before_usd)} → ` : ''}{fmt.usd(m.fare_after_usd)}</b>
+          <Delta value={m.fare_change_pct} badWhen="down" />
+        </span>
+      )}
+      {shareDelta != null && (
+        <span className="fact" title={ru.labels.capacityShareHint}>
+          доля HY в креслах <b>{fmt.pct(m.hy_capacity_share_after_pct)}</b>
+          <Delta value={shareDelta} unit="pp" badWhen="down" />
+        </span>
+      )}
+    </div>
   );
 }
