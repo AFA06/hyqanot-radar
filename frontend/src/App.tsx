@@ -165,14 +165,20 @@ export default function App() {
             <div>Партнёр задачи: Uzbekistan Airways</div>
             <div>Прототип · AI Ideathon 2026</div>
           </div>
-          <button className="collapse-btn" onClick={toggleCollapsed} aria-label={collapsed ? 'Развернуть панель' : 'Свернуть панель'} aria-expanded={!collapsed}>
-            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-            <span className="nav-text">Свернуть</span>
-          </button>
         </div>
       </aside>
       <div className="main">
         <header className="topbar">
+          <button
+            className="btn btn-ghost icon icon-tip shell-toggle"
+            onClick={toggleCollapsed}
+            data-tip={collapsed ? 'Развернуть навигацию' : 'Свернуть навигацию'}
+            aria-label={collapsed ? 'Развернуть панель навигации' : 'Свернуть панель навигации'}
+            aria-expanded={!collapsed}
+          >
+            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+          <span className="topbar-sep" aria-hidden />
           <nav className="crumbs-bar" aria-label="Навигационная цепочка">
             {crumbs.map((c, i) => (
               <span key={c.label} className="row" style={{ gap: 6, minWidth: 0 }}>

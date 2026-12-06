@@ -156,7 +156,7 @@ export function SettingsPage() {
               <label className="row" style={{ gap: 8 }}>
                 <input type="checkbox" checked={shell.collapsed} onChange={shell.toggleCollapsed} /> Компактная панель навигации
               </label>
-              <span className="muted small">Те же настройки, что и кнопки в верхней панели и внизу навигации. Сохраняются в этом браузере.</span>
+              <span className="muted small">Те же настройки, что и кнопки в верхней панели. Сохраняются в этом браузере.</span>
             </div>
           ) : null}
         </Card>
