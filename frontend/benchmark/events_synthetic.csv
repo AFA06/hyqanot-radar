@@ -1,0 +1,6 @@
+id,date,airline_code,route_id,type,title,summary,source_name,source_url
+1,2026-12-01,SU,TAS-MOW,frequency_change,Aeroflot увеличивает частоту Tashkent–Moscow,Синтетическое событие: расписание на следующий период показывает 18 рейсов в неделю вместо 14.,synthetic,
+2,2026-12-02,SU,TAS-MOW,promo,Aeroflot: акционные тарифы Tashkent–Moscow,"Синтетическое событие: снижены минимальные объявленные тарифы; условия багажа и возврата не указаны.",synthetic,
+3,2026-12-03,TK,TAS-IST,frequency_change,Turkish Airlines сокращает Tashkent–Istanbul,Синтетическое событие: 10 рейсов в неделю вместо 14 в следующем периоде.,synthetic,
+4,2026-12-04,C6,TAS-DXB,new_route,Centrum Air launches Tashkent–Dubai,"Синтетическое событие: 4 рейса в неделю с 15 января, стартовые промо-тарифы.",synthetic,
+5,2026-11-18,KC,TAS-ALA,news,Air Astana: обновление программы лояльности,Синтетическое событие без изменения расписания или тарифов на маршруте.,synthetic,

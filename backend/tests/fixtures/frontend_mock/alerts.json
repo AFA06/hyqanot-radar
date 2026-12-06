@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "route_id": "TAS-MOW",
+    "airline_code": "SU",
+    "type": "capacity_increase",
+    "severity": "high",
+    "threat_score": 72,
+    "metrics": {
+      "flights_before": 14,
+      "flights_after": 18,
+      "flights_change_pct": 28.6,
+      "fare_before_usd": 208.5,
+      "fare_after_usd": 171,
+      "fare_change_pct": -18,
+      "hy_capacity_share_before_pct": 39.9,
+      "hy_capacity_share_after_pct": 36.6
+    },
+    "explanation": "Aeroflot увеличил частоту на TAS-MOW: 14 → 18 рейсов в неделю (+28.6% к среднему за 4 недели). Минимальный объявленный тариф: $208.5 → $171 (-18%); условия тарифов не сопоставлены. Доля HY в запланированных креслах среди отслеживаемых перевозчиков: 39.9% → 36.6% (это не доля пассажиров).",
+    "recommendation": "Приоритетно проверить динамику продаж и загрузки HY на TAS-MOW; сравнить условия тарифов (багаж, возврат) с Aeroflot; передать в отдел управления доходами для оценки ответа. Решение принимает аналитик; система не меняет тарифы и расписание автоматически.",
+    "status": "new",
+    "created_at": "2026-12-05T08:00:00",
+    "decided_by": null,
+    "decided_at": null,
+    "note": null
+  },
+  {
+    "id": 7,
+    "route_id": "TAS-DXB",
+    "airline_code": "C6",
+    "type": "new_entrant",
+    "severity": "medium",
+    "threat_score": 61,
+    "metrics": {
+      "flights_before": 0,
+      "flights_after": 4,
+      "flights_change_pct": null,
+      "fare_before_usd": null,
+      "fare_after_usd": 199,
+      "fare_change_pct": null,
+      "hy_capacity_share_before_pct": 34.8,
+      "hy_capacity_share_after_pct": 29.2
+    },
+    "explanation": "Centrum Air выходит на маршрут TAS-DXB: было 0 рейсов в неделю, стало 4. Процент изменения от нулевой базы не рассчитывается. Минимальный объявленный тариф: $199; базового значения для сравнения нет. Доля HY в запланированных креслах среди отслеживаемых перевозчиков: 34.8% → 29.2% (это не доля пассажиров).",
+    "recommendation": "Подтвердить данные о запуске Centrum Air (даты, тип ВС, условия промо-тарифов), сравнить условия тарифов и отслеживать бронирования HY на TAS-DXB в период старта. Решение принимает аналитик; система не меняет тарифы и расписание автоматически.",
+    "status": "new",
+    "created_at": "2026-12-05T08:00:00",
+    "decided_by": null,
+    "decided_at": null,
+    "note": null
+  },
+  {
+    "id": 6,
+    "route_id": "TAS-IST",
+    "airline_code": "TK",
+    "type": "capacity_cut",
+    "severity": "opportunity",
+    "threat_score": 10,
+    "metrics": {
+      "flights_before": 14,
+      "flights_after": 10,
+      "flights_change_pct": -28.6,
+      "fare_before_usd": 278.3,
+      "fare_after_usd": 280,
+      "fare_change_pct": 0.6,
+      "hy_capacity_share_before_pct": 50,
+      "hy_capacity_share_after_pct": 58.3
+    },
+    "explanation": "Turkish Airlines сократил частоту на TAS-IST: 14 → 10 рейсов в неделю (-28.6% к среднему за 4 недели). Минимальный объявленный тариф: $278.3 → $280 (+0.6%); условия тарифов не сопоставлены. Доля HY в запланированных креслах среди отслеживаемых перевозчиков: 50% → 58.3% (это не доля пассажиров).",
+    "recommendation": "Проверить, сохраняется ли спрос на TAS-IST после сокращения у Turkish Airlines, и оценить возможность для HY (загрузка, тарифы на освободившиеся даты). Решение принимает аналитик; система не меняет тарифы и расписание автоматически.",
+    "status": "new",
+    "created_at": "2026-12-05T08:00:00",
+    "decided_by": null,
+    "decided_at": null,
+    "note": null
+  }
+]

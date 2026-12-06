@@ -1,0 +1,57 @@
+[
+  {
+    "id": 4,
+    "date": "2026-12-04",
+    "airline_code": "C6",
+    "route_id": "TAS-DXB",
+    "type": "new_route",
+    "title": "Centrum Air launches Tashkent–Dubai",
+    "summary": "Синтетическое событие: 4 рейса в неделю с 15 января, стартовые промо-тарифы.",
+    "source_name": "synthetic",
+    "source_url": null
+  },
+  {
+    "id": 3,
+    "date": "2026-12-03",
+    "airline_code": "TK",
+    "route_id": "TAS-IST",
+    "type": "frequency_change",
+    "title": "Turkish Airlines сокращает Tashkent–Istanbul",
+    "summary": "Синтетическое событие: 10 рейсов в неделю вместо 14 в следующем периоде.",
+    "source_name": "synthetic",
+    "source_url": null
+  },
+  {
+    "id": 2,
+    "date": "2026-12-02",
+    "airline_code": "SU",
+    "route_id": "TAS-MOW",
+    "type": "promo",
+    "title": "Aeroflot: акционные тарифы Tashkent–Moscow",
+    "summary": "Синтетическое событие: снижены минимальные объявленные тарифы; условия багажа и возврата не указаны.",
+    "source_name": "synthetic",
+    "source_url": null
+  },
+  {
+    "id": 1,
+    "date": "2026-12-01",
+    "airline_code": "SU",
+    "route_id": "TAS-MOW",
+    "type": "frequency_change",
+    "title": "Aeroflot увеличивает частоту Tashkent–Moscow",
+    "summary": "Синтетическое событие: расписание на следующий период показывает 18 рейсов в неделю вместо 14.",
+    "source_name": "synthetic",
+    "source_url": null
+  },
+  {
+    "id": 5,
+    "date": "2026-11-18",
+    "airline_code": "KC",
+    "route_id": "TAS-ALA",
+    "type": "news",
+    "title": "Air Astana: обновление программы лояльности",
+    "summary": "Синтетическое событие без изменения расписания или тарифов на маршруте.",
+    "source_name": "synthetic",
+    "source_url": null
+  }
+]
