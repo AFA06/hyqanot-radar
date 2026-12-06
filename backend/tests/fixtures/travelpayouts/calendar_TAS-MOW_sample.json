@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": {
+    "2027-01-10": {"origin": "TAS", "destination": "MOW", "price": 182, "transfers": 0, "airline": "SU",
+                   "flight_number": 1871, "departure_at": "2027-01-10T08:40:00+05:00", "return_at": null,
+                   "expires_at": "2027-01-05T10:00:00Z"},
+    "2027-01-12": {"origin": "TAS", "destination": "MOW", "price": 169, "transfers": 0, "airline": "SU",
+                   "flight_number": 1873, "departure_at": "2027-01-12T14:10:00+05:00", "return_at": null,
+                   "expires_at": "2027-01-05T10:00:00Z"},
+    "2027-01-14": {"origin": "TAS", "destination": "MOW", "price": 205, "transfers": 0, "airline": "HY",
+                   "flight_number": 601, "departure_at": "2027-01-14T07:00:00+05:00", "return_at": null,
+                   "expires_at": "2027-01-05T10:00:00Z"},
+    "2027-01-15": {"origin": "TAS", "destination": "MOW", "price": 158, "transfers": 1, "airline": "C6",
+                   "flight_number": 501, "departure_at": "2027-01-15T06:30:00+05:00", "return_at": null,
+                   "expires_at": "2026-01-01T00:00:00Z"},
+    "2027-01-18": {"origin": "TAS", "destination": "MOW", "price": 176, "transfers": 0, "airline": "C6",
+                   "flight_number": 503, "departure_at": "2027-01-18T06:30:00+05:00", "return_at": null,
+                   "expires_at": "2027-01-05T10:00:00Z"}
+  },
+  "currency": "usd",
+  "error": null
+}
