@@ -4,6 +4,13 @@ import { useState } from 'react';
 import { PUBLIC_DEMO, useApp, useLoad } from '../state/app';
 import { Card, Note, fmt } from '../ui/common';
 
+const SECTIONS: [string, string][] = [
+  ['set-source', 'Источник и демо'],
+  ['set-bench', 'Бенчмарк'],
+  ['set-look', 'Оформление'],
+  ['set-security', 'Безопасность'],
+];
+
 export function SettingsPage() {
   const { mode, setMode, apiBaseUrl, mock, resetDemo } = useApp();
   const summary = useLoad((c) => c.getSummary());
@@ -21,9 +28,19 @@ export function SettingsPage() {
       <div className="page-head">
         <div>
           <h1>Данные и настройки</h1>
+          <p>Источник и актуальность данных, подключение, управление демонстрацией и оформление.</p>
         </div>
       </div>
-      <div className="grid-2">
+      <div className="settings">
+      <nav className="settings-nav" aria-label="Разделы настроек">
+        {SECTIONS.map(([id, label]) => (
+          <button key={id} className="linklike" style={{ textDecoration: 'none', padding: '6px 10px', color: 'var(--text-2)' }} onClick={() => document.getElementById(id)?.scrollIntoView({ block: 'start' })}>
+            {label}
+          </button>
+        ))}
+      </nav>
+      <div className="stack">
+      <div className="grid-2 setting-section" id="set-source">
         <Card title="Источник данных">
           <div className="form">
             <label className="radio">
@@ -71,11 +88,12 @@ export function SettingsPage() {
               {done && <Note>Исходные данные восстановлены.</Note>}
             </div>
           ) : (
-            <Note>В режиме бэкенда сброс выполняется на сервере (повторный запуск generate_data.py). Endpoint для сброса предложен: POST /api/demo/reset.</Note>
+            <Note>В режиме бэкенда данные сбрасывает сервер: POST /api/demo/reset или повторный запуск generate_data.py (см. FINAL_DEMO.md).</Note>
           )}
         </Card>
       </div>
 
+      <div className="setting-section" id="set-bench">
       <Card title="Измерение эффекта (заполняется по результатам замеров)">
         <p className="muted">
           Формула организаторов: операций в месяц × (время вручную − время с HYQANOT RADAR) = часов в месяц. Значения не заполнены заранее: их нужно
@@ -106,6 +124,7 @@ export function SettingsPage() {
         </div>
       </Card>
 
+      </div>
       <Card title="Датасет для бенчмарка (синтетический)">
         <p className="muted">
           Исходный синтетический набор (seed фиксирован, без применённых сценариев): 12 недель расписания и минимальных объявленных тарифов
@@ -125,6 +144,14 @@ export function SettingsPage() {
         )}
       </Card>
 
+      <div className="setting-section" id="set-look">
+        <Card title="Оформление">
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <span className="muted">Тема переключается кнопкой в верхней панели и запоминается в браузере. Панель навигации сворачивается кнопкой внизу.</span>
+          </div>
+        </Card>
+      </div>
+      <div className="setting-section" id="set-security">
       <Card title="Безопасность и данные">
         <ul className="plain">
           <li>Все данные демо — синтетические. Реальные данные Uzbekistan Airways не используются.</li>
@@ -134,6 +161,9 @@ export function SettingsPage() {
           <li>HYQANOT RADAR рассматривается как возможное дополнение к существующим инструментам (например, RateGain AirGain), а не их замена.</li>
         </ul>
       </Card>
+      </div>
+      </div>
+      </div>
     </div>
   );
 }

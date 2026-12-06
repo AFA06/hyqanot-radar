@@ -5,7 +5,7 @@
 export function RadarMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="var(--navy)" />
+      <rect width="32" height="32" rx="7" fill="#13305f" />
       <g fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1">
         <circle cx="16" cy="16" r="10.5" />
         <circle cx="16" cy="16" r="6" />

@@ -62,7 +62,7 @@ export function Overview() {
                 </div>
               </div>
               <div className={`kpi ${top ? `kpi-${top.severity === 'low' ? '' : top.severity}` : ''}`}>
-                <div className="kpi-label">Наивысший приоритет</div>
+                <div className="kpi-label">Высший среди открытых</div>
                 <div className="kpi-value">
                   {top ? top.threat_score : '—'}
                   {top && <small>/100 · {top.route_id}</small>}
