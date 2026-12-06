@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import router
 from app.core.config import get_settings
+from app.services import live_fares
 from app.services.lifecycle import ensure_database
 
 ALLOWED_ORIGINS = [
@@ -40,6 +41,7 @@ def create_app() -> FastAPI:
     @app.get("/health")
     def health() -> dict:
         s = get_settings()
-        return {"ok": True, "advisor_mode": "llm" if s.llm_enabled else "fallback", "model": s.llm_model}
+        return {"ok": True, "advisor_mode": "llm" if s.llm_enabled else "fallback", "model": s.llm_model,
+                "live_fares": "enabled" if live_fares.enabled() else "disabled (no TRAVELPAYOUTS_TOKEN)"}
 
     return app

@@ -46,6 +46,26 @@ ANTHROPIC_API_KEY=sk-ant-...
 `AVIA_LLM_MODEL=claude-haiku-5-5` for faster answers. `AVIA_LLM_ENABLED=0` forces fallback mode
 even when a key is present. `/health` shows which mode is active.
 
+### Real fares from Aviasales (optional)
+
+`GET /api/live-fares` (all routes) and `GET /api/live-fares/{route_id}` return **real** lowest fares
+per airline from the Aviasales Data API (Travelpayouts, endpoint `/v1/prices/calendar`, USD).
+They are shown **side by side** with the demo and never change the synthetic data, detection or alerts.
+`?month=YYYY-MM` picks the month (default: the current month).
+
+To switch them on:
+1. Register at travelpayouts.com and connect the Aviasales program to get an API token.
+2. Put the token in `backend/.env` as `TRAVELPAYOUTS_TOKEN=...`. It stays on the server and must never
+   go into the frontend's `VITE_*` variables.
+
+Without a token, the endpoints answer `"enabled": false`. If Aviasales is unreachable or rejects the
+token, they return HTTP 502. Results are cached for 30 minutes.
+
+These are cached prices from recent Aviasales user searches, not a live search, so some dates or
+airlines can be missing. It is the lowest advertised fare only; baggage and refund conditions are
+not compared. Aviasales has no schedule data, so flights per week and seats still need another
+source (e.g. OAG, Cirium, AeroDataBox).
+
 ### Reset the demo
 
 ```bash
@@ -65,7 +85,8 @@ or `python -m pytest` inside the venv. The tests cover:
 - the three planted scenarios with their exact scores, and no alerts on quiet routes;
 - every response compared with the frontend's reference mocks (`tests/fixtures/frontend_mock/`);
 - decisions persisting across a restart, and the re-detection rules;
-- the advisor's offline answers and its number guard.
+- the advisor's offline answers and its number guard;
+- the live-fares client, using a sample payload (no network).
 
 ## Endpoints
 
@@ -78,6 +99,8 @@ or `python -m pytest` inside the venv. The tests cover:
 | GET | `/api/alerts?status=new` | Sorted by `threat_score`. Adds `score_components` and `explanation_mode` |
 | POST | `/api/alerts/{id}/decision` | `{"decision": "accepted" \| "ignored", "note": "...", "user": "analyst"}` → updated alert |
 | POST | `/api/ask` | `{"question": "..."}` → `{answer, facts_used, mode}` |
+| GET | `/api/live-fares?month=YYYY-MM` | Real Aviasales lowest fares per airline for all routes (needs `TRAVELPAYOUTS_TOKEN`) |
+| GET | `/api/live-fares/{route_id}` | Same, for one route |
 | POST | `/api/demo/reset` | Rebuild the database → `{"ok": true}` |
 | POST | `/api/demo/scenario` | `{route_id, airline_code, flights_per_week, min_fare_usd, seats_per_flight}` → overwrites the latest week, re-runs detection, returns that alert or `null` |
 
