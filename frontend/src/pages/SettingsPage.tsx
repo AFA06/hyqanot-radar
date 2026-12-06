@@ -1,4 +1,5 @@
 import { Download, RotateCcw } from 'lucide-react';
+import { useShell } from '../state/shell';
 import { downloadText, eventsCsv, weeklyCsv } from '../domain/csv';
 import { useState } from 'react';
 import { PUBLIC_DEMO, useApp, useLoad } from '../state/app';
@@ -13,6 +14,7 @@ const SECTIONS: [string, string][] = [
 
 export function SettingsPage() {
   const { mode, setMode, apiBaseUrl, mock, resetDemo } = useApp();
+  const shell = useShell();
   const summary = useLoad((c) => c.getSummary());
   const [done, setDone] = useState(false);
   const [bench, setBench] = useState({ ops: '', manual: '', assisted: '' });
@@ -52,14 +54,14 @@ export function SettingsPage() {
             <label className="radio">
               <input type="radio" checked={mode === 'connected'} disabled={PUBLIC_DEMO} onChange={() => setMode('connected')} />
               <span>
-                <strong>Бэкенд FastAPI</strong> — {apiBaseUrl} (VITE_API_BASE_URL). При ошибке бэкенда приложение показывает ошибку и не подставляет
+                <strong>Сервер аналитики</strong> — {apiBaseUrl}. При ошибке сервера приложение показывает ошибку и не подставляет
                 синтетические данные.
               </span>
             </label>
             {PUBLIC_DEMO && (
               <Note>
-                Публичная демо-версия (GitHub Pages): работает только локальная симуляция на синтетических данных, без бэкенда и без LLM.
-                Интегрированная версия с бэкендом запускается локально.
+                Публичная демо-версия (GitHub Pages): работает только локальная симуляция на синтетических данных, без сервера и без LLM.
+                Интегрированная версия с сервером запускается локально.
               </Note>
             )}
             <dl>
@@ -88,7 +90,7 @@ export function SettingsPage() {
               {done && <Note>Исходные данные восстановлены.</Note>}
             </div>
           ) : (
-            <Note>В режиме бэкенда данные сбрасывает сервер: POST /api/demo/reset или повторный запуск generate_data.py (см. FINAL_DEMO.md).</Note>
+            <Note>В режиме сервера исходные демо-данные восстанавливаются на сервере при перезапуске демонстрации.</Note>
           )}
         </Card>
       </div>
@@ -146,16 +148,24 @@ export function SettingsPage() {
 
       <div className="setting-section" id="set-look">
         <Card title="Оформление">
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <span className="muted">Тема переключается кнопкой в верхней панели и запоминается в браузере. Панель навигации сворачивается кнопкой внизу.</span>
-          </div>
+          {shell ? (
+            <div className="stack" style={{ gap: 10 }}>
+              <label className="row" style={{ gap: 8 }}>
+                <input type="checkbox" checked={shell.theme === 'dark'} onChange={shell.toggleTheme} /> Тёмная тема
+              </label>
+              <label className="row" style={{ gap: 8 }}>
+                <input type="checkbox" checked={shell.collapsed} onChange={shell.toggleCollapsed} /> Компактная панель навигации
+              </label>
+              <span className="muted small">Те же настройки, что и кнопки в верхней панели и внизу навигации. Сохраняются в этом браузере.</span>
+            </div>
+          ) : null}
         </Card>
       </div>
       <div className="setting-section" id="set-security">
       <Card title="Безопасность и данные">
         <ul className="plain">
           <li>Все данные демо — синтетические. Реальные данные Uzbekistan Airways не используются.</li>
-          <li>Ключи LLM и поставщиков данных хранятся только на бэкенде; во фронтенде ключей нет.</li>
+          <li>Ключи LLM и поставщиков данных хранятся только на сервере; в браузере ключей нет.</li>
           <li>Тексты событий отображаются как обычный текст, не исполняются как HTML.</li>
           <li>Промышленный сбор данных — только через разрешённые API, лицензированные фиды или допустимые источники, без обхода ограничений сайтов.</li>
           <li>HYQANOT RADAR рассматривается как возможное дополнение к существующим инструментам (например, RateGain AirGain), а не их замена.</li>

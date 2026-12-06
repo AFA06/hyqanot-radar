@@ -8,7 +8,8 @@ export function Overview() {
   const { navigate } = useApp();
   const data = useLoad(async (c) => {
     const [summary, routes, alerts, events] = await Promise.all([c.getSummary(), c.getRoutes(), c.getAlerts(), c.getEvents({ limit: 8 })]);
-    const top = [...alerts].filter((a) => a.status === 'new').sort((a, b) => b.threat_score - a.threat_score)[0] ?? [...alerts].sort((a, b) => b.threat_score - a.threat_score)[0];
+    const ranked = alerts.filter((a) => a.severity !== 'opportunity'); // opportunities are not ranked by score
+    const top = [...ranked].filter((a) => a.status === 'new').sort((a, b) => b.threat_score - a.threat_score)[0] ?? [...ranked].sort((a, b) => b.threat_score - a.threat_score)[0];
     const topRoute = top ? await c.getRoute(top.route_id) : null;
     return { summary, routes, alerts, events, top, topRoute };
   });
@@ -173,7 +174,7 @@ export function Overview() {
                               {fmt.usd(r.lowest_competitor_fare_usd)}
                               {diff != null && diff < 0 && <span className="muted small"> ({`−$${Math.abs(diff).toLocaleString('ru-RU', { maximumFractionDigits: 1 })}`})</span>}
                             </td>
-                            <td className="num">{r.max_threat_score == null ? <span className="muted" title={ru.severity.normal}>—</span> : <span className={`score score-${r.status}`} title={ru.severity[r.status]}>{r.max_threat_score}</span>}</td>
+                            <td className="num">{r.status === 'opportunity' ? <span className="score score-opportunity" title="Приоритет для возможностей не рассчитывается">возм.</span> : r.max_threat_score == null ? <span className="muted" title={ru.severity.normal}>—</span> : <span className={`score score-${r.status}`} title={ru.severity[r.status]}>{r.max_threat_score}</span>}</td>
                           </tr>
                         );
                       })}

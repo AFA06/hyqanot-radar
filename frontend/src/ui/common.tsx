@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AlertTriangle, Database, Loader2, ServerCrash } from 'lucide-react';
+import { AlertTriangle, Database, Loader2, ServerCrash, TrendingUp } from 'lucide-react';
 import type { Alert, AlertStatus, Severity } from '../api/types';
 import { ru } from '../i18n/ru';
 import { useApp } from '../state/app';
@@ -92,7 +92,7 @@ export function ErrorState({ message }: { message: string }) {
         <strong>Не удалось получить данные.</strong> {message}
         {mode === 'connected' && (
           <p>
-            Режим «бэкенд» ({apiBaseUrl}). Синтетические данные НЕ подставляются автоматически. Запустите бэкенд или{' '}
+            Режим сервера ({apiBaseUrl}). Синтетические данные НЕ подставляются автоматически. Запустите сервер или{' '}
             <button className="linklike" onClick={() => navigate('/settings')}>
               переключите режим вручную
             </button>
@@ -159,6 +159,15 @@ export const airlineColor = (code: string) => AIRLINE_COLOR[code] ?? 'var(--c-4)
  * severity returned by the source, not re-derived here.
  */
 export function ScoreDial({ score, severity, size = 44 }: { score: number | null; severity: Severity | 'normal'; size?: number }) {
+  if (severity === 'opportunity') {
+    // Opportunities are flagged by rule (competitor capacity cut), not ranked: their numeric score is
+    // not a calibrated priority, so it is not drawn as a gauge. It stays in the score breakdown.
+    return (
+      <span className="dial dial-opportunity dial-opp-mark" style={{ width: size, height: size }} role="img" aria-label="Возможность для HY — приоритет не рассчитывается" title="Возможность для HY: выявлена по правилу, приоритет не рассчитывается">
+        <TrendingUp size={Math.round(size * 0.46)} strokeWidth={2.2} aria-hidden />
+      </span>
+    );
+  }
   const stroke = size >= 64 ? 5 : 3.5;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;

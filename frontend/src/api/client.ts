@@ -57,7 +57,7 @@ export class HttpApiClient implements ApiClient {
       });
     } catch (e) {
       throw new ApiError(
-        `Бэкенд недоступен (${(e as Error).name === 'AbortError' ? 'таймаут' : 'нет соединения'})`,
+        `Сервер недоступен (${(e as Error).name === 'AbortError' ? 'таймаут' : 'нет соединения'})`,
         null,
         url,
       );

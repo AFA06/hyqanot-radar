@@ -1,5 +1,5 @@
 import { Bell, ChevronRight, LayoutDashboard, Moon, PanelLeftClose, PanelLeftOpen, RotateCcw, Settings, SlidersHorizontal, Sparkles, Sun } from 'lucide-react';
-import { useEffect, useState, type ComponentType } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ComponentType } from 'react';
 import { ru } from './i18n/ru';
 import { PUBLIC_DEMO, useApp, useLoad } from './state/app';
 import { SyntheticBadge, fmt } from './ui/common';
@@ -10,6 +10,7 @@ import { SignalsWorkspace } from './pages/AlertsPage';
 import { ScenarioPage } from './pages/ScenarioPage';
 import { AskPage } from './pages/AskPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { ShellContext } from './state/shell';
 import { ReportPage } from './pages/ReportPage';
 
 type NavItem = { path: string; label: string; icon: ComponentType<{ size?: number }> };
@@ -39,7 +40,8 @@ function useTheme() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('hyqanot-radar:theme', theme);
   }, [theme]);
-  return [theme, () => setTheme((t) => (t === 'light' ? 'dark' : 'light'))] as const;
+  const toggle = useCallback(() => setTheme((t) => (t === 'light' ? 'dark' : 'light')), []);
+  return [theme, toggle] as const;
 }
 
 function useCollapsed() {
@@ -47,7 +49,8 @@ function useCollapsed() {
   useEffect(() => {
     localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
   }, [collapsed]);
-  return [collapsed, () => setCollapsed((c) => !c)] as const;
+  const toggle = useCallback(() => setCollapsed((c) => !c), []);
+  return [collapsed, toggle] as const;
 }
 
 function Page() {
@@ -104,6 +107,7 @@ export default function App() {
   const { route, mode, mock, resetDemo } = useApp();
   const [theme, toggleTheme] = useTheme();
   const [collapsed, toggleCollapsed] = useCollapsed();
+  const shell = useMemo(() => ({ theme, toggleTheme, collapsed, toggleCollapsed }), [theme, toggleTheme, collapsed, toggleCollapsed]);
   const summary = useLoad((c) => c.getSummary());
   const isReport = route[0] === 'report';
   const active = route[0] === 'route' ? '' : route[0] === 'alert' ? 'alerts' : (route[0] ?? '');
@@ -116,9 +120,9 @@ export default function App() {
     mode === 'mock'
       ? { cls: 'local', text: PUBLIC_DEMO ? 'Локальная симуляция · публичное демо' : 'Локальная симуляция', title: 'Данные вычисляются в браузере, сеть не используется' }
       : summary.error
-        ? { cls: 'err', text: 'Бэкенд недоступен', title: summary.error }
+        ? { cls: 'err', text: 'Сервер недоступен', title: summary.error }
         : summary.data
-          ? { cls: 'ok', text: 'Бэкенд подключён', title: 'Данные загружаются из FastAPI. Адрес — в разделе «Данные и настройки».' }
+          ? { cls: 'ok', text: 'Сервер подключён', title: 'Данные загружаются с сервера аналитики. Адрес — в разделе «Данные и настройки».' }
           : { cls: '', text: 'Подключение…', title: '' };
 
   return (
@@ -203,7 +207,9 @@ export default function App() {
         </header>
         <main className="content" key={active === 'alerts' ? 'alerts' : route.join('/')}>
           <div className="page-enter">
-            <Page />
+            <ShellContext.Provider value={shell}>
+              <Page />
+            </ShellContext.Provider>
           </div>
         </main>
       </div>
