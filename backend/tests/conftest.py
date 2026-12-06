@@ -23,6 +23,8 @@ def db_path(tmp_path, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
     monkeypatch.delenv("TRAVELPAYOUTS_TOKEN", raising=False)
+    for var in ("GROQ_API_KEY", "AVIA_LLM_PROVIDER", "AVIA_LLM_MODEL", "AVIA_LLM_ENABLED"):
+        monkeypatch.delenv(var, raising=False)
     from app.services import live_fares
 
     live_fares.clear_cache()

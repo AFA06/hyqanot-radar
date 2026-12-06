@@ -71,9 +71,20 @@ class Facts:
         return {
             "data_mode": "synthetic",
             "routes_latest_week": self.routes,
-            "alerts": [{k: a[k] for k in keep_alert} for a in self.alerts],
+            "alerts": [{**{k: a[k] for k in keep_alert}, "derived": _derived(a)} for a in self.alerts],
             "market_events": self.events,
         }
+
+
+def _derived(a: dict) -> dict:
+    """Differences the UI already shows, computed here so the LLM can quote them instead of
+    doing arithmetic (the number guard rejects any number that is not in the facts)."""
+    m = a.get("metrics") or {}
+    out = {}
+    before, after = m.get("hy_capacity_share_before_pct"), m.get("hy_capacity_share_after_pct")
+    if isinstance(before, (int, float)) and isinstance(after, (int, float)):
+        out["hy_capacity_share_change_pp"] = round(after - before, 1)
+    return out
 
 
 # --------------------------------------------------------------------------- fact selection
@@ -311,16 +322,100 @@ def _get_client(settings: Settings):
 
 def llm_answer(question: str, facts: Facts, settings: Settings) -> str | None:
     """Returns the LLM's text, or None on any failure (caller falls back)."""
+    facts_json = json.dumps(facts.as_payload(), ensure_ascii=False, indent=1)
+    user_msg = f"FACTS:\n{facts_json}\n\nQUESTION:\n{question}"
+    if settings.llm_provider == "groq":
+        return _groq_answer(user_msg, settings)
+    return _anthropic_answer(user_msg, settings)
+
+
+def _groq_answer(user_msg: str, settings: Settings) -> str | None:
+    """Groq's OpenAI-compatible chat completions endpoint. The key is read from GROQ_API_KEY
+    on the server and is never logged or returned."""
+    import os
+    import urllib.error
+    import urllib.request
+
+    body = {
+        "model": settings.llm_model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+        "temperature": 0.2,
+        "max_completion_tokens": 2000,
+    }
+    if "gpt-oss" in settings.llm_model:
+        body["reasoning_effort"] = "low"
+    req = urllib.request.Request(
+        f"{settings.llm_base_url}/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={
+            "Authorization": f"Bearer {os.environ.get('GROQ_API_KEY', '')}",
+            "Content-Type": "application/json",
+            "User-Agent": "avia-radar/1.0",
+        },
+        method="POST",
+    )
+    try:
+        data = _groq_post(req, settings.llm_timeout_s)
+    except urllib.error.HTTPError as exc:
+        try:
+            detail = json.loads(exc.read().decode()).get("error", {}).get("message")
+        except (ValueError, AttributeError):
+            detail = None
+        log.warning("LLM call failed, using fallback: HTTP %s %s", exc.code, detail or "")
+        return None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        log.warning("LLM call failed, using fallback: %s %s", type(exc).__name__, exc)
+        return None
+    try:
+        choice = data["choices"][0]
+        text = (choice["message"].get("content") or "").strip()
+    except (KeyError, IndexError, TypeError, AttributeError):
+        log.warning("LLM returned an unexpected payload, using fallback")
+        return None
+    if choice.get("finish_reason") != "stop":
+        log.warning("LLM stopped with %s, using fallback", choice.get("finish_reason"))
+        return None
+    return text or None
+
+
+GROQ_MAX_RETRY_WAIT_S = 3.0
+
+
+def _groq_post(req, timeout: float) -> dict:
+    """POST once; on HTTP 429 with a short Retry-After (free tier: tokens per minute), wait and retry once."""
+    import time
+    import urllib.error
+    import urllib.request
+
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (configured https URL)
+                return json.loads(resp.read().decode())
+        except urllib.error.HTTPError as exc:
+            try:
+                wait = float(exc.headers.get("retry-after", "")) if exc.headers else None
+            except ValueError:
+                wait = None
+            if exc.code != 429 or attempt == 1 or wait is None or wait > GROQ_MAX_RETRY_WAIT_S:
+                raise
+            log.info("LLM rate-limited, retrying once in %.1fs", wait)
+            time.sleep(wait)
+    raise RuntimeError("unreachable")
+
+
+def _anthropic_answer(user_msg: str, settings: Settings) -> str | None:
     import anthropic
 
-    facts_json = json.dumps(facts.as_payload(), ensure_ascii=False, indent=1)
     try:
         response = _get_client(settings).messages.create(
             model=settings.llm_model,
             max_tokens=8000,
             system=SYSTEM_PROMPT,
             output_config={"effort": "low"},
-            messages=[{"role": "user", "content": f"FACTS:\n{facts_json}\n\nQUESTION:\n{question}"}],
+            messages=[{"role": "user", "content": user_msg}],
         )
     except anthropic.APIError as exc:  # timeouts, connection errors and HTTP errors all derive from this
         body = getattr(exc, "body", None)
