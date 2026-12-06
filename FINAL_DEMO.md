@@ -1,6 +1,6 @@
 # HYQANOT RADAR — Final demo
 
-Release candidate: branch `release/rc1` (premium UI + AI number-check fix + CSV import + benchmark
+Release: `main` (premium UI with geographic route map + AI number-check fix + CSV import + benchmark
 materials). Rollback point: tag `demo-stable`. All demo data is synthetic.
 
 ## Start

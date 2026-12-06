@@ -25,6 +25,7 @@ not replace existing airline intelligence tools. All demo data is synthetic.
 | CSV import (command line) | Working; builds a separate database; see below |
 | Aviasales / Travelpayouts connector | Prepared, **inactive** (no token), not used in scoring |
 | Public backup demo (GitHub Pages) | Browser-only simulation, no server, no LLM |
+| Geographic route map | Natural Earth 1:110m, pre-projected at build time; offline; schematic great-circle lines, not flown tracks or live aircraft |
 
 ## Architecture
 
@@ -169,5 +170,7 @@ current process, no numeric errors in saved decisions.
 - <https://afa06.github.io/hyqanot-radar/> (`gh-pages`): browser-only simulation, no server, no LLM.
 - `main` release; tag `demo-stable` marks the release before the premium UI (rollback point).
 - `feat/frontend`, `feat/data-ai`: original branches. `integration/final-demo`: first integration.
+
+Map data: Natural Earth (public domain) via `world-atlas`; regenerate with `node frontend/scripts/build-basemap.mjs 110m`.
 
 Never commit API keys, tokens, `.env` files or database files.
