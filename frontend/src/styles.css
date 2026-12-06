@@ -431,10 +431,11 @@ dt { color: var(--muted); }
 dd { margin: 0; }
 
 /* ───────────────────────── signal workspace ───────────────────────── */
-.workspace { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.workspace { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--s4); align-items: start; }
 .queue { position: sticky; top: calc(var(--top-h) + var(--s4)); max-height: calc(100vh - var(--top-h) - 32px); display: flex; flex-direction: column; }
 .queue-head { padding: var(--s3); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--s2); }
-.queue-head .filters select { flex: 1; min-width: 0; }
+.queue-head .filters { flex-wrap: nowrap; }
+.queue-head .filters select { flex: 1; min-width: 0; font-size: 12.5px; }
 .queue-list { overflow-y: auto; overscroll-behavior: contain; }
 .queue-item { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; padding: 10px var(--s3); border-bottom: 1px solid var(--border); cursor: pointer; transition: background var(--t-fast); position: relative; }
 .queue-item:hover { background: var(--surface-2); }
