@@ -14,6 +14,7 @@ import sqlite3
 from datetime import date, timedelta
 
 from app.core.config import DEMO_NOW
+from app.core.db import read_meta
 from app.core.numbers import clean, round1
 from app.services.dataset import Dataset, load
 from app.services.generator import OWN_CARRIER
@@ -21,8 +22,14 @@ from app.services.scoring import EVENT_WINDOW_DAYS, Evaluation, evaluate
 from app.services.templates import explain, recommend
 
 
-def _has_recent_event(ds: Dataset, route_id: str, airline: str) -> bool:
-    today = DEMO_NOW.date()
+def reference_date(conn: sqlite3.Connection) -> date:
+    """The day the event-recency window ends: meta `as_of` (imported data) or the demo clock."""
+    as_of = read_meta(conn).get("as_of")
+    return date.fromisoformat(as_of) if as_of else DEMO_NOW.date()
+
+
+def _has_recent_event(ds: Dataset, route_id: str, airline: str, today: date | None = None) -> bool:
+    today = today or DEMO_NOW.date()
     earliest = today - timedelta(days=EVENT_WINDOW_DAYS)
     return any(
         e["route_id"] == route_id
@@ -32,7 +39,7 @@ def _has_recent_event(ds: Dataset, route_id: str, airline: str) -> bool:
     )
 
 
-def evaluate_pair(ds: Dataset, route_id: str, airline: str) -> Evaluation:
+def evaluate_pair(ds: Dataset, route_id: str, airline: str, today: date | None = None) -> Evaluation:
     flights = [(r.flights_per_week if (r := ds.get(route_id, airline, w)) else 0) for w in ds.baseline]
     fares = [r.min_fare_usd for w in ds.baseline if (r := ds.get(route_id, airline, w)) and r.min_fare_usd is not None]
     latest = ds.get(route_id, airline, ds.latest)
@@ -43,7 +50,7 @@ def evaluate_pair(ds: Dataset, route_id: str, airline: str) -> Evaluation:
         fare_after_usd=latest.min_fare_usd if latest else None,
         share_before_pct=ds.seat_share(route_id, ds.baseline),
         share_after_pct=ds.seat_share(route_id, [ds.latest]),
-        has_recent_event=_has_recent_event(ds, route_id, airline),
+        has_recent_event=_has_recent_event(ds, route_id, airline, today),
     )
 
 
@@ -60,9 +67,10 @@ def _ensure_pairs(conn: sqlite3.Connection, ds: Dataset) -> list[sqlite3.Row]:
 def run_detection(conn: sqlite3.Connection, created_at: str | None = None) -> None:
     created_at = created_at or DEMO_NOW.isoformat()
     ds = load(conn)
+    today = reference_date(conn)
     for pair in _ensure_pairs(conn, ds):
         pid, route_id, airline = pair["id"], pair["route_id"], pair["airline_code"]
-        ev = evaluate_pair(ds, route_id, airline)
+        ev = evaluate_pair(ds, route_id, airline, today)
         existing = conn.execute("SELECT * FROM alerts WHERE id = ?", (pid,)).fetchone()
         if ev.type is None:
             if existing:
