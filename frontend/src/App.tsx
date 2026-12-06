@@ -191,7 +191,7 @@ export default function App() {
               <span className="hide-sm">{conn.text}</span>
             </span>
             <span className="hide-sm">
-              <SyntheticBadge />
+              <SyntheticBadge mode={summary.data?.data_mode} />
             </span>
           </div>
           <div className="topbar-actions">
