@@ -9,6 +9,7 @@ const MODE_KEY = 'hyqanot-radar:mode';
 const BRIEFS_KEY = 'hyqanot-radar:briefs:v1';
 
 /** Public static demo (GitHub Pages): local simulation only, no backend. */
+export const PREV_KEY = 'hyqanot-radar:prev-location';
 export const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === '1';
 
 function initialMode(): DataMode {
@@ -47,7 +48,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const client = useMemo<ApiClient>(() => mock ?? new HttpApiClient(DEFAULT_API_BASE_URL), [mock]);
 
   useEffect(() => {
-    const on = () => setRoute(parseHash());
+    const on = (e: HashChangeEvent) => {
+      // Remember where the analyst came from, for contextual "Назад" links (browser history stays the source of truth).
+      try {
+        sessionStorage.setItem(PREV_KEY, new URL(e.oldURL).hash || '#/');
+      } catch {
+        /* storage unavailable: back links fall back to their default destination */
+      }
+      setRoute(parseHash());
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);

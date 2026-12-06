@@ -1,4 +1,5 @@
 import { Bot, Check, FileText, Printer, Sparkles, X } from 'lucide-react';
+import { BackLink } from '../ui/backLink';
 import { AnswerView, FactsUsed, ModeBadge } from '../ui/answer';
 import { useState } from 'react';
 import type { Alert, MarketEvent } from '../api/types';
@@ -131,6 +132,7 @@ function AlertWorkspace({
 
   return (
     <div className="stack">
+      <BackLink fallbackHref="#/alerts" fallbackLabel="Назад к сигналам" exclude={(h) => h.startsWith('#/alert')} />
       <div className="detail-head">
         <ScoreDial score={alert.threat_score} severity={alert.severity} size={68} />
         <div style={{ minWidth: 0, flex: 1 }}>

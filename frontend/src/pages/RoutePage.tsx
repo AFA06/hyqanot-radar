@@ -1,4 +1,5 @@
 import { Plane } from 'lucide-react';
+import { BackLink } from '../ui/backLink';
 import { useState } from 'react';
 import { ru } from '../i18n/ru';
 import { useApp, useLoad } from '../state/app';
@@ -33,6 +34,7 @@ export function RoutePage({ routeId }: { routeId: string }) {
         const top = [...r.alerts].sort((a, b) => b.threat_score - a.threat_score)[0];
         return (
           <div className="stack">
+            <BackLink fallbackHref="#/" fallbackLabel="Назад к маршрутам" />
             <div className="page-head">
               <div className="route-hero">
                 <ScoreDial score={summary?.max_threat_score ?? null} severity={summary?.status ?? 'normal'} size={60} />

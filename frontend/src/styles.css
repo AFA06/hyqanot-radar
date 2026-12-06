@@ -234,7 +234,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-si
 .dot.err { background: var(--high); box-shadow: 0 0 0 3px var(--high-bg); }
 .dot.local { background: var(--medium); box-shadow: 0 0 0 3px var(--medium-bg); }
 .topbar-actions { display: flex; gap: 4px; align-items: center; }
-.content { padding: var(--s6) var(--s6) 56px; max-width: 1360px; width: 100%; margin: 0 auto; }
+.content { padding: var(--s6) clamp(20px, 2vw, 28px) 56px; width: 100%; }
 
 /* ───────────────────────── layout ───────────────────────── */
 .stack { display: flex; flex-direction: column; gap: var(--s5); }
@@ -665,3 +665,7 @@ dd { margin: 0; }
 .rm-legend-plane { color: var(--text-2); }
 @keyframes rm-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .rm-arc { animation: none; stroke-dashoffset: 0; } }
+
+.back-link { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: var(--fs-sm); color: var(--accent); cursor: pointer; padding: 2px 0; }
+.back-link:hover { color: var(--text); text-decoration: none; }
+.back-link:focus-visible { box-shadow: var(--focus); border-radius: var(--r-sm); }
