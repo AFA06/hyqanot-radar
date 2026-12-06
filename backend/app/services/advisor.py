@@ -300,6 +300,8 @@ it is not in the data.
 - Seat share ("hy_capacity_share_pct") is HY's share of scheduled seats among monitored carriers, not passenger share. \
 Fares are the lowest advertised fares; their conditions (baggage, refunds) are not compared.
 - Sales, load factor and revenue are not in the data. Say so where it matters.
+- Never state actual or certain revenue loss, passenger loss or guaranteed outcomes. Effects on HY are hypotheses to check, \
+not facts.
 - The data is synthetic demo data. Say so in one short closing line.
 - Plain text only: no markdown, no tables, no headings with #. Use "•" for bullets.
 - Keep it short: at most about 180 words.
