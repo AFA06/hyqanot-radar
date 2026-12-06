@@ -128,19 +128,10 @@ export function Overview() {
               </Card>
               <Card
                 className="map-card"
-                title="Сеть маршрутов из Ташкента"
+                title="География маршрутов из Ташкента"
                 actions={top ? <a href={`#/route/${top.route_id}`}>Открыть {top.route_id}</a> : undefined}
               >
-                <RouteMap routes={routes} focusRoute={top?.route_id} onOpen={(id) => navigate(`/route/${id}`)} />
-                {top && (
-                  <div className="map-spot">
-                    <span className="map-spot-label">В фокусе</span>
-                    <span className="iata">{top.route_id}</span>
-                    <span>{city[top.route_id]}</span>
-                    <span className="muted">{`${names[top.airline_code] ?? top.airline_code} · ${ru.alertType[top.type].toLowerCase()}`}</span>
-                    <SignalFacts a={top} />
-                  </div>
-                )}
+                <RouteMap routes={routes} alerts={alerts} focusRoute={top?.route_id} nameOf={(c) => names[c] ?? c} onOpen={(id) => navigate(`/route/${id}`)} />
               </Card>
             </div>
 
