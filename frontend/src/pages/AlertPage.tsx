@@ -147,9 +147,15 @@ function AlertWorkspace({
             <a className="small" href={`#/route/${alert.route_id}`}>Анализ маршрута</a>
           </div>
         </div>
-        <button className="btn" onClick={() => navigate(`/report/${alert.id}`)}>
-          <Printer size={14} /> Экспорт брифа
-        </button>
+        <div className="row">
+          <button className="btn" onClick={() => navigate(`/report/${alert.id}`)}>
+            <Printer size={14} /> Экспорт
+          </button>
+          <button className="btn btn-primary" onClick={generateBrief} disabled={briefState.loading}>
+            {briefState.loading ? <Spinner /> : <Sparkles size={14} />}
+            {briefState.loading ? 'Формируется…' : brief ? 'Обновить бриф' : 'Сформировать бриф'}
+          </button>
+        </div>
       </div>
 
       <ol className="stepper" aria-label="Ход разбора сигнала">
@@ -277,7 +283,7 @@ function AlertWorkspace({
           </>
         }
         actions={
-          <button className="btn btn-primary" onClick={generateBrief} disabled={briefState.loading}>
+          <button className={`btn ${brief ? '' : 'btn-primary'}`} onClick={generateBrief} disabled={briefState.loading}>
             {briefState.loading ? <Spinner /> : <Sparkles size={14} />}
             {briefState.loading ? 'Формируется…' : brief ? 'Сформировать заново' : 'Сформировать коммерческий бриф'}
           </button>

@@ -31,7 +31,7 @@ export function SignalsWorkspace({ selectedId }: { selectedId: number | null }) 
       <div className="page-head">
         <div>
           <h1>Сигналы и решения</h1>
-          <p>Очередь разбора: выберите сигнал, проверьте факты и расчёт приоритета, сформируйте бриф и примите решение.</p>
+          <p>Выберите сигнал, проверьте факты и расчёт приоритета, сформируйте бриф и примите решение.</p>
         </div>
       </div>
       <Loadable state={data}>
@@ -71,7 +71,7 @@ export function SignalsWorkspace({ selectedId }: { selectedId: number | null }) 
                       ))}
                     </select>
                     <select value={severity} onChange={(e) => setSeverity(e.target.value as Severity | '')} aria-label="Приоритет">
-                      <option value="">Любой приоритет</option>
+                      <option value="">Все приоритеты</option>
                       {(['high', 'medium', 'low', 'opportunity'] as Severity[]).map((s) => (
                         <option key={s} value={s}>
                           {ru.severity[s]}

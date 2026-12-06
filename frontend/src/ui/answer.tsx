@@ -3,10 +3,10 @@ import type { ComponentType } from 'react';
 
 type SectionKind = 'facts' | 'hypotheses' | 'missing' | 'steps';
 const HEADINGS: { kind: SectionKind; re: RegExp; icon: ComponentType<{ size?: number }> }[] = [
-  { kind: 'facts', re: /^(факты|facts|faktlar)\b/i, icon: Database },
-  { kind: 'hypotheses', re: /^(гипотезы|hypotheses|gipotezalar|farazlar)\b/i, icon: Lightbulb },
-  { kind: 'missing', re: /^(чего не хватает|what is missing|missing|yetishmayotgan)/i, icon: CircleHelp },
-  { kind: 'steps', re: /^(предлагаемые шаги|suggested steps|next steps|taklif etilgan qadamlar|keyingi qadamlar)/i, icon: ListChecks },
+  { kind: 'facts', re: /^(факты|facts|faktlar)(?!\p{L})/iu, icon: Database },
+  { kind: 'hypotheses', re: /^(гипотезы|hypotheses|gipotezalar|farazlar)(?!\p{L})/iu, icon: Lightbulb },
+  { kind: 'missing', re: /^(чего не хватает|what is missing|missing|yetishmayotgan)/iu, icon: CircleHelp },
+  { kind: 'steps', re: /^(предлагаемые шаги|suggested steps|next steps|taklif etilgan qadamlar|keyingi qadamlar)/iu, icon: ListChecks },
 ];
 
 interface Section {
