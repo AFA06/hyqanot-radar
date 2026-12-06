@@ -33,10 +33,20 @@ export function StatusBadge({ s }: { s: AlertStatus }) {
   return <span className={`badge st-${s}`}>{ru.status[s]}</span>;
 }
 
-export function SyntheticBadge() {
+/** Data classification reported by the source (summary.data_mode). Only "synthetic" is called synthetic;
+ * anything imported is labelled as unverified — never as verified airline data. */
+export function dataLabel(mode: string | undefined): { text: string; title: string } {
+  if (!mode || mode === 'synthetic')
+    return { text: ru.syntheticBadge, title: 'Все данные сгенерированы для демонстрации. Реальные данные авиакомпании не используются.' };
+  if (mode === 'analyst_supplied') return { text: 'Данные аналитика · не проверены', title: 'Наблюдения загружены аналитиком из файла. Система их не проверяла.' };
+  return { text: 'Внешние данные · не проверены', title: `Наблюдения загружены из внешнего файла (${mode}). Система их не проверяла; это не подтверждённые данные авиакомпании.` };
+}
+
+export function SyntheticBadge({ mode }: { mode?: string }) {
+  const l = dataLabel(mode);
   return (
-    <span className="badge synthetic" title="Все данные сгенерированы для демонстрации. Реальные данные авиакомпании не используются.">
-      <Database size={12} /> {ru.syntheticBadge}
+    <span className="badge synthetic" title={l.title}>
+      <Database size={12} /> {l.text}
     </span>
   );
 }

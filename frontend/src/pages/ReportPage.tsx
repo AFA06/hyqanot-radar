@@ -2,7 +2,7 @@ import { ArrowLeft, Printer } from 'lucide-react';
 import { ru } from '../i18n/ru';
 import { alertSignature } from './AlertPage';
 import { getBrief, useApp, useLoad } from '../state/app';
-import { Loadable, fmt } from '../ui/common';
+import { Loadable, fmt, dataLabel } from '../ui/common';
 
 /** One-page printable commercial brief. Use the browser's "Save as PDF". */
 export function ReportPage({ alertId }: { alertId: number }) {
@@ -44,7 +44,7 @@ export function ReportPage({ alertId }: { alertId: number }) {
                 </h1>
                 <div className="report-meta">
                   Сигнал #{a.id} · {ru.severity[a.severity]} · индикатор приоритета {a.threat_score}/100 · данные на {fmt.dateTime(summary.last_updated)} ·{' '}
-                  <strong>ДАННЫЕ СИНТЕТИЧЕСКИЕ ({summary.data_mode})</strong>
+                  <strong>{dataLabel(summary.data_mode).text.toUpperCase()}</strong>
                   {scenario.length > 0 && (
                     <div>
                       <strong>Последняя неделя изменена вручную в сценарии аналитика:</strong>{' '}
