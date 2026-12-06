@@ -16,7 +16,7 @@ export const ru = {
   },
   mode: {
     mock: 'Режим: локальная симуляция',
-    connected: 'Режим: бэкенд',
+    connected: 'Режим: сервер',
   },
   severity: {
     high: 'Высокий',

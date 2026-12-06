@@ -21,7 +21,7 @@ function suggestions(alerts: Alert[], routes: RouteSummary[]) {
   const open = alerts.filter((a) => a.status === 'new').sort((a, b) => b.threat_score - a.threat_score).slice(0, 3);
   const out = open.map((a) => ({
     q: `Сигнал #${a.id}: что изменилось на ${a.route_id} у ${airline(a.airline_code)} и что проверить аналитику?`,
-    hint: `${a.route_id} ${city[a.route_id] ?? ''} · ${ru.alertType[a.type].toLowerCase()} · приоритет ${a.threat_score}`,
+    hint: `${a.route_id} ${city[a.route_id] ?? ''} · ${ru.alertType[a.type].toLowerCase()} · ${a.severity === 'opportunity' ? 'возможность' : `приоритет ${a.threat_score}`}`,
   }));
   out.push({ q: 'Какие маршруты требуют внимания в первую очередь и почему?', hint: `обзор по ${routes.length} маршрутам` });
   return out;
