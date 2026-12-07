@@ -46,7 +46,7 @@ experience; record both in the results table.
 | Numeric errors in the brief | Numbers in the brief that do not match the data. |
 | Evidence accuracy | Share of numbers claimed in the brief that are traceable to the data (%). |
 
-Detection rules used for scoring (from `AVIA_RADAR_TEAM_PLAN.md` §5): latest week vs average of the previous 4 weeks,
+Detection rules used for scoring (from `docs/methodology.md`): latest week vs average of the previous 4 weeks,
 per route and carrier — capacity increase ≥ +20 % or ≥ +3 flights/week; capacity cut ≤ −20 % (opportunity for HY);
 lowest advertised fare ≤ −10 %; new entrant 0 → > 0 flights.
 

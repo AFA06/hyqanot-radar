@@ -17,12 +17,12 @@ npm run build:pages  # public static demo (local simulation only) into dist-page
 ```
 
 By default the app runs in **local simulation mode** and needs no backend and no internet.
-To use the FastAPI backend, start it on `http://localhost:8000`, then choose "Бэкенд FastAPI" under
+To use the FastAPI backend, start it on `http://localhost:8000`, then choose "Сервер аналитики" under
 "Данные и настройки". You can also set `VITE_DATA_MODE=api` in `.env.local` (see `.env.example`).
 
 ## Demo
 
-A 60-second presenter script is in [`docs/DEMO.md`](docs/DEMO.md). Longer walkthrough:
+A presenter walkthrough is in [`docs/demo-guide.md`](../docs/demo-guide.md). Step by step:
 
 1. **Обзор рынка:** 8 routes, TAS-MOW is at the top with a **high** alert. Point at the "Демо-данные — синтетические" badge.
 2. **Click the TAS-MOW alert** (click 1). The page walks through event → detected change → priority → AI → decision.
@@ -48,7 +48,7 @@ src/pages/      Overview, Route, Alert (main workflow), Alerts journal, Scenario
 src/i18n/ru.ts  UI strings (add uz.ts / en.ts with the same shape)
 mock/*.json     example responses for the backend developer (npm run mock:export)
 benchmark/*.csv synthetic dataset for the manual-vs-assisted benchmark
-docs/           CONTRACT_NOTES.md (backend handoff), BENCHMARK.md (protocol), DEMO.md (60 s script)
+docs/           CONTRACT_NOTES.md (frontend–backend contract notes)
 ```
 
 ## Explicit limitations
@@ -59,7 +59,7 @@ docs/           CONTRACT_NOTES.md (backend handoff), BENCHMARK.md (protocol), DE
 - The threat score is a **configurable prioritisation indicator** (section 5 formula), not a probability or financial forecast.
 - Local mode never calls an LLM. All AI text there is an offline template and is labelled that way.
 - Accepting an alert means passing it on for investigation; nothing changes fares or schedules automatically.
-- In connected mode, reset and "apply scenario" need backend endpoints that are proposed but not yet agreed
-  (see `docs/CONTRACT_NOTES.md`).
-- No time or money savings are claimed. See `docs/BENCHMARK.md` for how to measure them.
+- "Apply scenario" and "Сбросить демо" work in local simulation only. The backend has `/api/demo/reset` and
+  `/api/demo/scenario` endpoints, but the frontend does not call them yet; use `curl` in server mode.
+- No time or money savings are claimed. See [`docs/benchmark/`](../docs/benchmark/) for how to measure them.
 - HYQANOT RADAR is positioned as a possible complement to existing tools (e.g. RateGain AirGain), not a replacement.

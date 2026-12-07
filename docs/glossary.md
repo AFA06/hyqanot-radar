@@ -1,6 +1,6 @@
-# AVIA RADAR
+# Glossary
 
-Competitor monitoring for Uzbekistan Airways: it watches what other carriers do on HY's routes, flags changes that matter, and helps an analyst decide what to do about them. All demo data is synthetic.
+Domain terms used in the HYQANOT RADAR code and documentation. HYQANOT RADAR watches what competitors do on HY's (Uzbekistan Airways) routes, flags changes that matter, and helps an analyst decide what to do about them. All demo data is synthetic.
 
 ## Language
 
@@ -8,7 +8,7 @@ Competitor monitoring for Uzbekistan Airways: it watches what other carriers do 
 
 **Own carrier**:
 Uzbekistan Airways, code `HY`. The airline whose position every metric is measured from.
-_Avoid_: Our airline, home carrier, Hayqanot
+_Avoid_: Our airline, home carrier
 
 **Competitor**:
 Any carrier other than HY that operates (or starts operating) on a monitored route.

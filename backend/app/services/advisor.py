@@ -1,9 +1,9 @@
 """The advisor behind POST /api/ask.
 
 1. Pick the facts the question is about (an alert, a route, an airline, or an overview).
-2. If an LLM is configured, ask Claude to explain those facts and nothing else.
-3. Number guard: every number in the LLM's answer must appear in the facts (or the
-   question). If one does not, the LLM answer is discarded and the template answer is
+2. If an LLM is configured (Anthropic or Groq), ask it to explain those facts and nothing else.
+3. Number guard: every number in the LLM's answer must appear in the facts (numbers
+   typed by the user in the question are not trusted). If one does not, the LLM answer is discarded and the template answer is
    returned instead. "Never invent numbers" is enforced in code, not only requested.
 4. Any LLM problem (no key, timeout, error, refusal) also falls back to the template.
 

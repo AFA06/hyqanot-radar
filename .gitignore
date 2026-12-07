@@ -286,3 +286,7 @@ Thumbs.db
 
 # Frontend public demo build
 frontend/dist-pages/
+
+# Local AI assistant / editor session files
+.claude/
+CLAUDE.local.md

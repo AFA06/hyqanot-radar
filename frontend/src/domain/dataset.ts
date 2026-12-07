@@ -1,5 +1,5 @@
 // Internal dataset shape for mock mode. Mirrors the SQLite tables in section 3
-// of AVIA_RADAR_TEAM_PLAN.md (weekly_flights + prices merged per week).
+// of docs/history/original-team-plan.md (weekly_flights + prices merged per week).
 
 import type { MarketEvent } from '../api/types';
 

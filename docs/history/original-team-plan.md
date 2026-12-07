@@ -1,34 +1,19 @@
-# AVIA RADAR — Team Plan & Shared Contract
+# Original Ideathon specification
 
-Track: Aviation · Task 5 — Competitors and the market (Uzbekistan Airways)
-Deadline: demo ready 11:00, submission 14:00 (Dec 6)
+> **Historical document.** This is the data, API and scoring specification the team agreed at the start of
+> AI Ideathon 2026, when the project's working title was *AVIA RADAR*. It is kept because code comments refer to
+> its sections. Where it differs from the current implementation, the implementation and the current
+> documentation are authoritative:
+>
+> - API: [../api.md](../api.md) (the implementation added `city_name`, `seats_per_week`, `score_components`,
+>   `explanation_mode`, decision fields and the `/api/demo/*` helpers).
+> - Scoring: [../methodology.md](../methodology.md) (a new entrant's capacity part is 40; one alert per route and
+>   competitor). The example values below are illustrative; the actual TAS-MOW score is 72.
+> - Frontend: built with React + TypeScript, not Streamlit as first planned.
+>
+> Sections 1 (task split) and 6–8 (hackathon timeline and working notes) of the original plan are omitted.
 
-One sentence: Collects competitor flight frequencies, prices and market events in one place,
-detects important changes, scores the threat to Uzbekistan Airways routes, and an AI advisor
-explains what it means and suggests responses. The analyst makes the final decision.
-
----
-
-## 1. Who does what
-
-| Developer A — Frontend & Product (Isa) | Developer B — Backend & ML (teammate) |
-|---|---|
-| Dashboard (KPIs + route list) | Synthetic data generator |
-| Route page: competitor comparison | SQLite database |
-| Market event feed | Change detection (frequency, price) |
-| Threat alerts list + approval (Accept / Ignore) | Threat scoring (0–100) |
-| "Ask AI" chat box | AI advisor endpoint (LLM + fallback text) |
-| 9-slide pitch + backup video | API endpoints (below) + tests |
-
-Rule: the frontend starts on the mock JSON files from section 4 immediately.
-When the backend is ready, switch the base URL. Neither waits for the other.
-
-Recommended stack (both in Python, fastest for us):
-- Backend: Python 3.11, FastAPI, SQLite, pandas
-- Frontend: Streamlit (calls the FastAPI endpoints with `requests`)
-- AI: Claude or OpenAI API with a template fallback, so the demo works without internet
-
----
+Track: Aviation · Task 5 — Competitors and the market (challenge set by Uzbekistan Airways).
 
 ## 2. Data (all demo data is SYNTHETIC and labelled as such)
 
@@ -207,70 +192,4 @@ event_part    = 10 if a matching event exists in the last 14 days else 0
 threat_score  = round(capacity_part + price_part + share_part + event_part)
 severity: >= 70 high, 40–69 medium, < 40 low; capacity_cut → opportunity
 ```
-The pitch can say: "The formula is transparent; with real data it can be calibrated or
-replaced by a trained model."
 
----
-
-## 6. Timeline (from now)
-
-| Time | Developer A (frontend) | Developer B (backend) |
-|---|---|---|
-| 22:00–22:30 | Together: read this file, create GitHub repo, agree on the contract | same |
-| 22:30–01:30 | Streamlit pages on mock JSON | Generator + DB + detection + endpoints |
-| 01:30–02:30 | Integration: switch to the real API, fix mismatches | same |
-| 02:30–04:00 | Ask-AI box, approve/ignore buttons, polish | LLM advisor + fallback + tests |
-| 04:00–08:00 | Sleep (at least 3 hours) | Sleep |
-| 08:00–10:30 | 9 slides, rehearsal, record 1-min backup video | Bug fixes, demo data check |
-| 10:30 | Show the prototype to the mentor (book the slot) | |
-| 11:00 | DEMO FROZEN, no new features | |
-| 14:00 | Submit slides + demo link/video | |
-
-Definition of done for the demo:
-1. Dashboard opens and shows 8 routes with the synthetic badge.
-2. TAS-MOW shows a HIGH alert with numbers and an explanation.
-3. Analyst clicks Accept, the status changes and is saved.
-4. "Ask AI" answers a question about TAS-MOW using only database facts.
-5. Works with the internet off (fallback mode).
-
----
-
-## 7. Prompt for Developer B (paste into Claude Code)
-
-```
-You are building the backend for "AVIA RADAR", a hackathon prototype for Uzbekistan Airways
-(competitor monitoring). Read AVIA_RADAR_TEAM_PLAN.md in this repo and follow sections 2–5
-exactly. The API contract in section 4 is fixed: do not rename fields.
-
-Build in /backend:
-1. generate_data.py: creates SQLite db with 12 weeks of synthetic data for the airlines and
-   routes in section 2, including the 3 planted scenarios. Deterministic (fixed random seed).
-2. detection.py: implements the rules and threat_score from section 5, writes alerts table.
-3. advisor.py: answers questions using only DB facts. Use an LLM if an API key env var is
-   set; otherwise a template-based fallback. Never invent numbers.
-4. main.py: FastAPI app with all endpoints from section 4, CORS enabled.
-5. tests/: pytest tests proving scenario 1 is high, scenario 2 is medium, scenario 3 is an
-   opportunity, normal routes produce no alerts, and the decision endpoint persists status.
-Use Python 3.11, FastAPI, pandas, SQLite. Provide README run commands. Run the tests.
-```
-
-## 8. Prompt for Developer A (paste into Claude Code)
-
-```
-You are building the frontend for "AVIA RADAR", a hackathon prototype for Uzbekistan Airways
-(competitor monitoring). Read AVIA_RADAR_TEAM_PLAN.md in this repo. The API contract in
-section 4 is fixed.
-
-Build in /frontend with Streamlit (Python only):
-1. A config flag USE_MOCK: when true, read JSON files from /frontend/mock/ that exactly match
-   the contract examples in section 4 (create these mock files, including the 3 scenarios);
-   when false, call http://localhost:8000.
-2. Pages: Dashboard (KPI cards + route table sorted by threat score, colour by severity),
-   Route detail (competitor table, 12-week line charts for flights and fares, events, alerts),
-   Alerts (list with Accept / Ignore buttons calling the decision endpoint, optional note),
-   Ask AI (text box calling /api/ask, shows answer and which facts were used).
-3. A visible "Demo data — synthetic" badge on every page.
-4. Clean professional look, no decorative effects. Interface text in Uzbek (Latin) or
-   Russian; route and airline names in English.
-Provide README run commands. Run it and check every button works in mock mode.
-```

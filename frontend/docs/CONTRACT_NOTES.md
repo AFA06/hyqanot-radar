@@ -2,7 +2,11 @@
 
 For the backend developer. You should be able to implement and integrate without reading frontend code.
 
-- **Source of truth:** `AVIA_RADAR_TEAM_PLAN.md` (repo root), section 4 (API) and section 5 (scoring).
+> Written during the Ideathon as the frontend-to-backend handoff. All **PROPOSED** items (P1–P6) were implemented
+> by the backend; the frontend does not call P5 and P6 yet. The current API reference is
+> [`docs/api.md`](../../docs/api.md).
+
+- **Source of truth:** `docs/history/original-team-plan.md`, section 4 (API) and section 5 (scoring).
   The frontend uses those endpoint and field names **unchanged**.
 - **Reference outputs:** `frontend/mock/*.json` are produced by the frontend's own implementation of sections 2–5.
   If your responses have the same fields, types and (for the planted scenarios) values, integration works.

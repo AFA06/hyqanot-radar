@@ -1,6 +1,7 @@
-# AVIA RADAR — Backend
+# HYQANOT RADAR — Backend
 
-FastAPI + SQLite service for the AVIA RADAR prototype (Uzbekistan Airways competitor monitoring).
+FastAPI + SQLite service for the HYQANOT RADAR prototype (competitor monitoring on Uzbekistan Airways routes).
+Its working title during development was *AVIA RADAR*, which still appears in package and logger names.
 It serves synthetic competitor data, detects changes, scores threats, records analyst decisions,
 and answers questions through an AI advisor that falls back to templates offline.
 
@@ -176,7 +177,7 @@ or `python -m pytest` inside the venv. The tests cover:
 | POST | `/api/demo/reset` | Rebuild the database → `{"ok": true}` |
 | POST | `/api/demo/scenario` | `{route_id, airline_code, flights_per_week, min_fare_usd, seats_per_flight}` → overwrites the latest week, re-runs detection, returns that alert or `null` |
 
-Shapes follow `AVIA_RADAR_TEAM_PLAN.md` section 4 and `frontend/docs/CONTRACT_NOTES.md`.
+Full reference with examples: [`docs/api.md`](../docs/api.md). Contract history: `frontend/docs/CONTRACT_NOTES.md`.
 CORS allows the Vite dev server (`localhost:5173`) and preview (`localhost:4173`).
 
 ## How it works
@@ -185,7 +186,7 @@ CORS allows the Vite dev server (`localhost:5173`) and preview (`localhost:4173`
   PRNG), so the numbers equal the frontend's mocks exactly. There are 8 routes, 7 carriers, 12 weeks
   and 5 market events. The demo clock is fixed at 2026-12-05 08:00 (Tashkent).
 - **Detection** (`app/services/detection.py`, `scoring.py`): the latest week is compared with the
-  average of the 4 weeks before it, per route and competitor, using the plan's section 5 formula.
+  average of the 4 weeks before it, per route and competitor, using the formula in [`docs/methodology.md`](../docs/methodology.md).
   The agreed additions: a new entrant scores 40 for capacity; there is one alert per route and
   competitor; type priority is new_entrant > capacity_cut > capacity_increase > price_drop.
   Results: TAS-MOW 72 (high), TAS-DXB 61 (medium), TAS-IST 10 (opportunity).
@@ -195,8 +196,8 @@ CORS allows the Vite dev server (`localhost:5173`) and preview (`localhost:4173`
   on different facts.
 - **Advisor** (`app/services/advisor.py`): first it picks the facts the question is about (alert
   `#N`, a route by code or city name in English, Russian or Uzbek, an airline, or an overview).
-  Then it asks Claude to explain only those facts. After that, every number in Claude's answer is
-  checked against the facts. If any number is not found there, the answer is discarded and the
+  Then it asks the configured LLM (Anthropic or Groq) to explain only those facts. After that, every number in
+  the answer is checked against the facts; numbers typed by the user are not trusted. If any number is not found there, the answer is discarded and the
   template answer is returned instead. Timeouts, errors and refusals also fall back to the template.
 
 ## Known limitations

@@ -1,4 +1,4 @@
-// Types for the shared API contract — AVIA_RADAR_TEAM_PLAN.md, section 4.
+// Types for the shared API contract — docs/history/original-team-plan.md, section 4.
 // Field names are fixed by the contract. Do not rename.
 // Fields marked "(proposed)" are NOT in the agreed contract yet; the frontend treats them as optional.
 // See frontend/docs/CONTRACT_NOTES.md.

@@ -1,4 +1,4 @@
-// Detection rules and threat score — AVIA_RADAR_TEAM_PLAN.md, section 5.
+// Detection rules and threat score — docs/history/original-team-plan.md, section 5.
 // Pure functions. The threat score is a configurable PRIORITISATION INDICATOR (0–100),
 // not a probability and not a financial prediction.
 // In connected mode the backend is authoritative; this module powers mock mode and the
