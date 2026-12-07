@@ -393,12 +393,13 @@ Details: [docs/roadmap.md](docs/roadmap.md).
 
 ## Team
 
-HYQANOT RADAR was built for AI Ideathon 2026 by:
+HYQANOT RADAR was built for AI Ideathon 2026 by a team of three:
 
 | Contributor | Contribution |
 |---|---|
 | **Abdurashid Fattokhov** ([@AFA06](https://github.com/AFA06)) | Product, frontend, integration, Groq provider and AI number guard, CSV import, UI, documentation, public demo |
-| [@Talibdev27](https://github.com/Talibdev27) | Backend foundation: synthetic data, detection, scoring, AI advisor, API, Aviasales connector |
+| **Muhammadamin** ([@Talibdev27](https://github.com/Talibdev27)) | Backend foundation: synthetic data, detection, scoring, AI advisor, API, Aviasales connector |
+| **Axmad** | Team member |
 
 ## Acknowledgements
 
