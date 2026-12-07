@@ -397,9 +397,9 @@ HYQANOT RADAR was built for AI Ideathon 2026 by a team of three:
 
 | Contributor | Contribution |
 |---|---|
-| **Abdurashid Fattokhov** ([@AFA06](https://github.com/AFA06)) | Product, frontend, integration, Groq provider and AI number guard, CSV import, UI, documentation, public demo |
-| **Muhammadamin Esaev** ([@Talibdev27](https://github.com/Talibdev27)) | Backend foundation: synthetic data, detection, scoring, AI advisor, API, Aviasales connector |
-| **Axmad Hasanov** | Team member |
+| **Abdurashid Fattokhov** ([@AFA06](https://github.com/AFA06)) | Product lead. Frontend and UI, frontend–backend integration, backend extensions (Groq LLM provider, AI number guard, CSV import), documentation, public demo, pitch presentation |
+| **Muhammadamin Esaev** ([@Talibdev27](https://github.com/Talibdev27)) | Initial backend: synthetic data generator, detection, scoring, AI advisor, API, Aviasales connector |
+| **Axmad Hasanov** | Pitch presentation: presented the project to the jury and helped prepare the presentation |
 
 ## Acknowledgements
 
