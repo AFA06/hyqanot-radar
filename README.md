@@ -298,7 +298,7 @@ Reference results on the demo dataset: **TAS-MOW 72 (high)**, **TAS-DXB 61 (medi
 
 ## Getting started
 
-**Requirements:** Python 3.11+, Node.js 20+ and npm.
+**Requirements:** Python 3.11+, Node.js 20.19+ or 22.12+, and npm.
 
 ```bash
 git clone https://github.com/AFA06/hyqanot-radar.git
