@@ -6,6 +6,7 @@
 
 [![AI Ideathon 2026](https://img.shields.io/badge/AI_Ideathon_2026-Aviation_track_winner-0f766e?style=flat-square)](#recognition)
 [![Live demo](https://img.shields.io/badge/Live_demo-GitHub_Pages-1e3a5f?style=flat-square)](https://afa06.github.io/hyqanot-radar/)
+[![CI](https://github.com/AFA06/hyqanot-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/AFA06/hyqanot-radar/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![React 19](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
@@ -340,7 +341,8 @@ cd frontend && npm run build:pages
 ```
 
 Current status: **91 backend tests** and **27 frontend tests** pass; the production and public builds succeed.
-The tests make no network calls.
+The tests make no network calls. All of these checks run on every push and pull request through
+[GitHub Actions](https://github.com/AFA06/hyqanot-radar/actions/workflows/ci.yml).
 
 ## Current limitations
 
