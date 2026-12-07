@@ -1,0 +1,25 @@
+HYQANOT RADAR
+Copyright (c) 2026 Abdurashid Fattokhov, Muhammadamin Esaev and Axmad Hasanov.
+All rights reserved.
+
+This repository is published so that its work can be reviewed and evaluated.
+Publication does not grant any licence to the software, documentation, images
+or other material in it.
+
+Without prior written permission from the copyright holders, you may not copy,
+modify, distribute, sublicense, sell, host as a service, or use this material,
+in whole or in part, for any commercial or non-commercial purpose, except for
+viewing it on GitHub and the rights GitHub's Terms of Service grant to users of
+public repositories.
+
+To request permission, for example for a pilot, a partnership or research use,
+contact the authors through https://github.com/AFA06.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIAL OR ITS
+USE.
+
+Third-party components keep their own licences. Map data is from Natural Earth
+(public domain). Dependencies are listed in backend/requirements.txt and
+frontend/package.json under their respective licences.

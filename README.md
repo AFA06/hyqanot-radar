@@ -409,4 +409,9 @@ HYQANOT RADAR was built for AI Ideathon 2026 by a team of three:
 - Map data: [Natural Earth](https://www.naturalearthdata.com/) (public domain) via
   [`world-atlas`](https://github.com/topojson/world-atlas).
 
-<sub>No license has been chosen for this repository yet. Until one is added, all rights are reserved by the authors.</sub>
+## License
+
+Copyright © 2026 Abdurashid Fattokhov, Muhammadamin Esaev and Axmad Hasanov. **All rights reserved.**
+The repository is published for review and evaluation only; no licence to use, copy or modify it is granted.
+For pilots, partnerships or research use, contact the authors through [@AFA06](https://github.com/AFA06).
+See [LICENSE](LICENSE).
